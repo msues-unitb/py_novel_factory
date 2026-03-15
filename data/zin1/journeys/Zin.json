@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Trefang Akt I - K\u00fcste zu Staubtal",
+    "participants": [
+      "Trefang"
+    ],
+    "speed_benchmark": "Walking",
+    "start_coord": [
+      0.5000879507475814,
+      0.12128088754412505
+    ],
+    "end_coord": [
+      0.47335092348284963,
+      0.26752395360564796
+    ],
+    "hours_sleep_per_day": 2,
+    "start_time": "000-1-01",
+    "color": "#000000"
+  },
+  {
+    "name": "Trefang Akt I - Schwimmende Berge zu H\u00f6hle",
+    "participants": [
+      "Trefang"
+    ],
+    "speed_benchmark": "Walking",
+    "start_coord": [
+      0.46103781882145994,
+      0.25642965204236007
+    ],
+    "end_coord": [
+      0.2225153913808267,
+      0.18683812405446293
+    ],
+    "hours_sleep_per_day": 3,
+    "start_time": "000-1-04",
+    "color": "#000000"
+  }
+]

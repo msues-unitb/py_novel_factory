@@ -1,0 +1,31 @@
+{
+    "Miasma": {
+        "description": "Zauber-/Naturkraft. Wird verst\u00e4rkt durch Emotionen und Umwelt. Trat vor ca. 70 Jahren auf, bis ein Krieg ausbrach. Seitdem fast komplett verschwunden. \nDer Donner f\u00fcrchtet sich davor und versucht die Kraft durch Maschinen und Technik zu emulieren.",
+        "aliases": [],
+        "tags": []
+    },
+    "Sprecher": {
+        "description": "Menschen die alt genug sind, um das Miasma vor ca. 60 Jahren miterlebt zu haben und deshalb noch die Alte Sprache sprechen. Werden gew\u00f6hnlich verehrt.\nDer Sprecher im S\u00fcden ist ein Orakel in seinem Tempel nahe des Roten Flusses..\nSidae ist \u00c4ltester der Nordlinge.\nEs gibt anfangs ein Ger\u00fccht von einem Sprecher im Staubtal.",
+        "aliases": [],
+        "tags": [
+            "Character"
+        ]
+    },
+    "Sippe": {
+        "description": "Die im Norden Lebenden. Gef\u00fchrt von Sidae. Gelten als aggressiv und dumm. Die M\u00e4nner sind sehr gro\u00df, die Frauen haben schneewei\u00dfes Haar.",
+        "aliases": [
+            "Nordlinge",
+            "Bestien",
+            "Wei\u00dfen"
+        ],
+        "tags": []
+    },
+    "Schwarze Klinge": {
+        "description": "Magisches Schwert aus dem Osten. Aus schwarzem Stein. Hasst die Sonne. Kaum sichtbar. Mit den Z\u00e4hnen Massimurs besetzt. Wurde vom Donner Amal Nadir anvertraut. ",
+        "aliases": [],
+        "tags": [
+            "Item",
+            "Osten"
+        ]
+    }
+}

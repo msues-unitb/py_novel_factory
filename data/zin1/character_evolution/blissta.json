@@ -1,0 +1,24 @@
+[
+    {
+        "timestamp": "-023-1-01",
+        "name": "Geburt",
+        "appearance": [],
+        "destination": null,
+        "motivation": null,
+        "company": [],
+        "location": "Höhle der Nordlinge",
+        "inventory": [],
+        "status": []
+    },
+    {
+        "timestamp": "015-1-01",
+        "name": "Erwachsensein",
+        "appearance": ["Weiße kurze Haare außer zwei langen Zöpfen zu beiden Seiten", "Schwarze Striche-Tattoos unter den Augen"],
+        "destination": null,
+        "motivation": null,
+        "company": ["Rezamar"],
+        "location": "Höhle der Nordlinge",
+        "inventory": ["Schneeweißes Hasenfell"],
+        "status": []
+    }
+]

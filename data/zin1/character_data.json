@@ -1,0 +1,26 @@
+[
+    { 
+        "name": "Blissta",
+        "alias": "Bliss",
+        "full_name": "Blissta Bluthase",
+        "headshot": "Blissta Bluthase.png",
+        "birthday": "000-1-01",
+        "day_of_death": "040-1-01",
+        "height": 165,
+        "race": "Nordling",
+        "description": "",
+        "notes": []
+    },
+    { 
+        "name": "Trefang",
+        "alias": null,
+        "full_name": "Trefang Zahn des Nordens",
+        "headshot": "Trefang Zahn des Nordens.png",
+        "birthday": "000-1-01",
+        "day_of_death": "040-1-01",
+        "height": 193,
+        "race": "Nordling",
+        "description": "",
+        "notes": []
+    }
+]
