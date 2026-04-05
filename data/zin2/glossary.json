@@ -1,1 +1,755 @@
-{}
+{
+    "Wie der Sand verweht, legt er sich andernorts": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Jedes Schlechte hat etwas Gutes.",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Ein Herz, weit wie die W\u00fcste": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Ein gro\u00dfes Herz",
+        "aliases": [
+            "Ein Herz, hell wie die Sonne"
+        ],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Was denkt der Sturm wenn er w\u00fctet?": {
+        "description": "Ausdruck (Norden)\nBedeutung: Zu viel nachdenken ist schlecht.",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Tropfen auf dem Sand": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Unwichtig",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Grim-Gang": {
+        "description": "Ausdruck (Norden)\nBedeutung: Weg zum sicheren Tod.",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Vom Sand reden": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Von Unwichtigem schwafeln",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Neben der Stra\u00dfe laufen": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Es schwerer machen als es sein muss",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Vom Schnee singen": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Von Dingen reden, von denen man nichts wei\u00df",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Mit der Blechglocke l\u00e4uten": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Tun, als w\u00e4r man bedeutender als man ist",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Mit trockener Zunge reden": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: \u00dcberlegt reden",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Hohl bauen": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Etwas nicht nachhaltig/zukunftsf\u00e4hig machen,",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Hinter hohen Mauern": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Nicht seine Karten zeigen",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Gold reden, Staub geben": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Mehr versprechen als abliefern",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Das ist roter Sand": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Unerkl\u00e4rliches Mysterium",
+        "aliases": [
+            "Den Sand fragen"
+        ],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Es weht zur\u00fcck": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Es \u00e4ndert sich",
+        "aliases": [
+            "Der Wind dreht sich"
+        ],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Auf gr\u00fcnem Boden bauen": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Etwas leichtes tun",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Nach dem Sand fragt auch niemand": {
+        "description": "Ausdruck (S\u00fcden)\nBedeutung: Was solls / das interessiert niemanden",
+        "aliases": [],
+        "tags": [
+            "S\u00fcden"
+        ]
+    },
+    "Mit Asche backen": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: In Armut leben",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Wei\u00dfe Finger": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: Jemand der nicht arbeitet",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Erstick daran!": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: Beleidigung",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Im Schlamm graben": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: Etwas Sinnloses tun",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Knochen putzen": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: Alles tun um einen guten Eindruck zu machen",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Bei dem ist alles grau": {
+        "description": "Ausdruck (Staubtal)\nBedeutung: Pessimist",
+        "aliases": [],
+        "tags": [
+            "Staubtal"
+        ]
+    },
+    "Vom Sturm zur D\u00fcrre": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Von einem \u00dcbel zum N\u00e4chsten",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Zwei Str\u00f6mungen fahren": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Doppeltes Spiel spielen",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Ohne Ufer sprechen": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Ziellos schwafeln",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Treibholz": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Jemand Nutzloses",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Querfahren": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Etwas unn\u00f6tig schwer machen",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Das wird nicht fahren": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Das wird nicht funktionieren",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Der w\u00fcrde sein Boot verkaufen": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Unzuverl\u00e4ssig",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Der treibt, wohin es passt": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Den einfachen Weg nehmen",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Ufer wechseln": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Meinung \u00e4ndern",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "D\u00fcnnes Fell": {
+        "description": "Ausdruck (Norden)\nBedeutung: Schwach",
+        "aliases": [
+            "Weiche Knochen"
+        ],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Stumpfe Z\u00e4hne": {
+        "description": "Ausdruck (Norden)\nBedeutung: Keine Gefahr",
+        "aliases": [
+            "Kein Biss"
+        ],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Wind essen": {
+        "description": "Ausdruck (Norden)\nBedeutung: Mit Wenig auskommen",
+        "aliases": [
+            "Schnee essen"
+        ],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Augen im Sturm sehen": {
+        "description": "Ausdruck (Norden)\nBedeutung: Paranoid sein",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Blut im Schnee lassen": {
+        "description": "Ausdruck (Norden)\nBedeutung: Etwas endg\u00fcltig kl\u00e4ren",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Auf Eis jagen": {
+        "description": "Ausdruck (Norden)\nBedeutung: Etwas unn\u00f6tig schwer machen",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Erst zuh\u00f6ren, wenn es blutet": {
+        "description": "Ausdruck (Norden)\nBedeutung: ",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Mehr Bei\u00dfen als Reden": {
+        "description": "Ausdruck (Norden)\nBedeutung: ",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Zwischen Herbst und Winter": {
+        "description": "Ausdruck (Westen)\nBedeutung: In schwieriger Lageeeeee",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Nebel atmen": {
+        "description": "Ausdruck (Westen)\nBedeutung: zum sicheren Tod f\u00fchrend",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Nach oben schauen": {
+        "description": "Ausdruck (Westen)\nBedeutung: \u00dcber Rest der Welt nachdenken",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Jemandes Ast biegen": {
+        "description": "Ausdruck (Westen)\nBedeutung: Provozieren",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Schwelen lassen": {
+        "description": "Ausdruck (Westen)\nBedeutung: Eskalation riskieren",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "H\u00f6rner wachsen": {
+        "description": "Ausdruck (Westen)\nBedeutung: Reifen",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Wurzeln \u00fcber Worte": {
+        "description": "Ausdruck (Westen)\nBedeutung: Taten > Worte",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Blatt ohne Baum": {
+        "description": "Ausdruck (Westen)\nBedeutung: isoliert",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Das w\u00e4chst hier nicht": {
+        "description": "Ausdruck (Westen)\nBedeutung: Das funktioniert nicht",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Viel genommen, viel gelassen": {
+        "description": "Ausdruck (Westen)\nBedeutung: ",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Warten bis es von alleine w\u00e4chst": {
+        "description": "Ausdruck (Westen)\nBedeutung: Ewig warten / passiv sein",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Blumen trampeln": {
+        "description": "Ausdruck (Westen)\nBedeutung: Zerst\u00f6ren",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "W\u00e4chst wie Moos": {
+        "description": "Ausdruck (Westen)\nBedeutung: Langsam",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Lieber im Schatten als im Streit": {
+        "description": "Ausdruck (Westen)\nBedeutung: Konfliktscheu",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Der hat keine zwei Himmel gesehen": {
+        "description": "Ausdruck (Westen)\nBedeutung: Weltfremd",
+        "aliases": [],
+        "tags": [
+            "Westen"
+        ]
+    },
+    "Sterne z\u00e4hlen": {
+        "description": "Ausdruck (Osten)\nBedeutung: Etwas Unm\u00f6gliches / Sinnloses tun",
+        "aliases": [
+            "Schatten sehen"
+        ],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Schwarze Z\u00e4hne": {
+        "description": "Ausdruck (Osten)\nBedeutung: Verr\u00e4ter",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Zwischen zwei Sternen schlafen": {
+        "description": "Ausdruck (Osten)\nBedeutung: Nicht entscheiden k\u00f6nnen",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Kein Stern \u00fcber dir!": {
+        "description": "Ausdruck (Osten)\nBedeutung: Fluch",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Zu hell f\u00fcr ihn": {
+        "description": "Ausdruck (Osten)\nBedeutung: Er ist dem nicht gewachsen",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Bleib oben": {
+        "description": "Ausdruck (Osten)\nBedeutung: ",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Zu viel Himmel, zu wenig Grund": {
+        "description": "Ausdruck (Osten)\nBedeutung: Keine Substanz",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Sich warmreden": {
+        "description": "Ausdruck (Norden)\nBedeutung: Sich Mut zureden",
+        "aliases": [],
+        "tags": [
+            "Norden"
+        ]
+    },
+    "Dem Licht glauben": {
+        "description": "Ausdruck (Osten)\nBedeutung: Auf etwas hereinfallen",
+        "aliases": [],
+        "tags": [
+            "Osten"
+        ]
+    },
+    "Vor dem Knall sprechen": {
+        "description": "Ausdruck (Donner)\nBedeutung: Vorschnell urteilen",
+        "aliases": [],
+        "tags": [
+            "Donner"
+        ]
+    },
+    "Funken mit Licht verwechseln": {
+        "description": "Ausdruck (Donner)\nBedeutung: Auf etwas hereinfallen",
+        "aliases": [],
+        "tags": [
+            "Donner"
+        ]
+    },
+    "Blitze verkaufen": {
+        "description": "Ausdruck (Donner)\nBedeutung: Betr\u00fcgen",
+        "aliases": [],
+        "tags": [
+            "Donner"
+        ]
+    },
+    "Mehr Rechnung, als Gewissen": {
+        "description": "Ausdruck (Donner)\nBedeutung: Skrupellos",
+        "aliases": [],
+        "tags": [
+            "Donner"
+        ]
+    },
+    "Mehr Donner als Blitz": {
+        "description": "Ausdruck (Donner)\nBedeutung: Mehr Schein als Sein",
+        "aliases": [],
+        "tags": [
+            "Donner"
+        ]
+    },
+    "Wind fangen": {
+        "description": "Ausdruck\nBedeutung: Versuchen Miasma zu z\u00e4hmen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Wie Salzwasser": {
+        "description": "Ausdruck\nBedeutung: T\u00e4uschend (schlecht)",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Gold auf der Zunge": {
+        "description": "Ausdruck\nBedeutung: Sch\u00f6nreden",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Mit Wei\u00dfen verhandeln": {
+        "description": "Ausdruck\nBedeutung: Etwas Sinnloses tun",
+        "aliases": [
+            "Auf Miasma warten"
+        ],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Glut h\u00fcten": {
+        "description": "Ausdruck\nBedeutung: Hoffnung bewahren",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Rauch ohne Feuer": {
+        "description": "Ausdruck\nBedeutung: Leere Behauptung/Bedrohung",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Das f\u00e4llt bei ihm nicht tief": {
+        "description": "Ausdruck\nBedeutung: Er begreift es nicht",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zum Zin schauen": {
+        "description": "Ausdruck\nBedeutung: Kein Risiko eingehen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "In die Tiefe gehen": {
+        "description": "Ausdruck\nBedeutung: Sterben",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Direkt ins Wei\u00df rennen": {
+        "description": "Ausdruck\nBedeutung: Blindlings ins Verderben gehen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Geduldig wie ein Nordling": {
+        "description": "Ausdruck\nBedeutung: Ungeduldig",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zu laut zum zuh\u00f6ren": {
+        "description": "Ausdruck\nBedeutung: Viel reden und wenig verstehen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Drei Geschichten fragen, vier bekommen": {
+        "description": "Ausdruck\nBedeutung: Wenn jemand viel redet",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zu lange im Rauch gestanden": {
+        "description": "Ausdruck\nBedeutung: Denkt nicht mehr klar",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Mit dem Nebel spielen": {
+        "description": "Ausdruck\nBedeutung: Risiko eingehen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Miasma in den Fingern haben": {
+        "description": "Ausdruck\nBedeutung: Gef\u00e4hrlich",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Die Mutigen husten zuerst": {
+        "description": "Ausdruck\nBedeutung: Die Mutgen sterben zuerst",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Miasma sehen": {
+        "description": "Ausdruck\nBedeutung: Mehr sehen, als ist",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Sich mit dem Zin messen": {
+        "description": "Ausdruck\nBedeutung: \u00dcberheblich sein",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zu lange ins Wasser schauen": {
+        "description": "Ausdruck\nBedeutung: Den Verstand verlieren",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Die Tiefe holt ihn noch": {
+        "description": "Ausdruck\nBedeutung: Er wird noch sterben",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Nicht jeder sieht den Zin": {
+        "description": "Ausdruck\nBedeutung: Manche sind dumm",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Wie Tristhen und Essa": {
+        "description": "Ausdruck\nBedeutung: Sehr verliebt sein",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Das h\u00e4lt kein Sprecher aus": {
+        "description": "Ausdruck\nBedeutung: Nicht auszuhalten",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Weniger Morgen als Gestern": {
+        "description": "Ausdruck\nBedeutung: Keine Zukunft haben",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zuh\u00f6ren wie ein Nordling im Schneesturm": {
+        "description": "Ausdruck\nBedeutung: H\u00f6rt nicht zu",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Er wechselt die Richtung mitten im Satz": {
+        "description": "Ausdruck (Flussland)\nBedeutung: Inkonsistent",
+        "aliases": [],
+        "tags": [
+            "Flussland"
+        ]
+    },
+    "Und Lorna hat gel\u00e4chelt": {
+        "description": "Ausdruck\nBedeutung: Gef\u00e4hrlicher als es wirkt",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Reden wie ein S\u00fcdling, handeln wie ein Nordling": {
+        "description": "Ausdruck\nBedeutung: Gutes Versprechen, Schlechtes tun",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "L\u00fcgen wie ein Schwarzer": {
+        "description": "Ausdruck\nBedeutung: Viel l\u00fcgen",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Lieben wie ein Nordling": {
+        "description": "Ausdruck\nBedeutung: Nicht liebend",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Sex": {
+        "description": "",
+        "aliases": [
+            "Es treiben",
+            "Sich nehmen",
+            "Aufeinander rumrutschen",
+            "Aneinander reiben",
+            "Einander warmhalten",
+            "Sich reiten",
+            "Sich im Schatten verlieren",
+            "Sich verkeilen"
+        ],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Lorna dachte auch, sie kann's reiten": {
+        "description": "Ausdruck\nBedeutung: Es ist gef\u00e4hrlich",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Zu reich zum sterben": {
+        "description": "Ausdruck\nBedeutung: ",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    },
+    "Gold essen": {
+        "description": "Ausdruck\nBedeutung: Mehr Reichtum als Verstand",
+        "aliases": [],
+        "tags": [
+            "Glossary"
+        ]
+    }
+}

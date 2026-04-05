@@ -1,0 +1,9 @@
+{
+    "type": "todo",
+    "name": "[spell check] umgangssprache",
+    "chapter": "Erz\u00e4hlungen I - Lorna mit den schwarzen Augen",
+    "sentence": "Wir werden hier rauskommen und dann musst du Blut in den Beinen haben und Fleisch auf den Knochen.",
+    "archived": false,
+    "done": false,
+    "description": "Issue: \u201arauskommen\u2018 wirkt umgangssprachlich. Je nach Situation klingt \u201eherauskommen\u201c oder \u201ehinauskommen\u201c evtl. besser.\nText: 'rauskommen'\nSentence position: 16\nSuggestions: herauskommen, hinauskommen"
+}

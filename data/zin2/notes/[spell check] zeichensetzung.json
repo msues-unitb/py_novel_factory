@@ -1,0 +1,9 @@
+{
+    "type": "todo",
+    "name": "[spell check] zeichensetzung",
+    "chapter": "Erz\u00e4hlungen I - Lorna mit den schwarzen Augen",
+    "sentence": "Nein\u201c, sagte sie streng, \u201ekann er nicht.",
+    "archived": false,
+    "done": false,
+    "description": "Issue: Zeichen ohne sein Gegenst\u00fcck: \u201a\u201e\u2018 scheint zu fehlen\nText: '\u201c'\nSentence position: 4\n"
+}

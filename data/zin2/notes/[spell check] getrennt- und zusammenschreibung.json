@@ -1,0 +1,9 @@
+{
+    "type": "todo",
+    "name": "[spell check] getrennt- und zusammenschreibung",
+    "chapter": "Erz\u00e4hlungen I - Lorna mit den schwarzen Augen",
+    "sentence": "Dann zwang sie sich die Augen offen zu halten.",
+    "archived": false,
+    "done": false,
+    "description": "Issue: Wenn der erweiterte Infinitiv von dem Verb \u201aoffenhalten\u2018 abgeleitet ist, sollte er zusammengeschrieben werden.\nText: 'offen zu halten'\nSentence position: 30\nSuggestions: offenzuhalten"
+}

@@ -14,6 +14,7 @@ from date_format import is_valid_date_string
 from resource_handler import map_exists, load_notes, load_note, save_note, load_chapters, save_chapter, note_exists, load_timeline, update_timeline
 from styling import set_standard_stylesheet
 from localization import loc, lit
+from spell_check import check_spelling
 CHAPTER_ODT_PATH = CHAPTER_ODT_PATH[BASE_PROJ]
 
 loc_name = "chapter"
@@ -60,6 +61,8 @@ class ChapterEditorWindow(QMainWindow):
         self.current_act = None
         self.current_chapter = None
         self.current_sentence = None
+
+        self.remaining_spellcheck_chars = 18000
 
         self.init_ui()
         self.apply_theme()
@@ -152,6 +155,11 @@ class ChapterEditorWindow(QMainWindow):
         self.save_chapter_button = QPushButton("Save")
         self.save_chapter_button.clicked.connect(self.save_chapter)
         self.spell_check_button = QPushButton("Spell Check")
+        self.spell_check_button.clicked.connect(self.spell_check_chapter)
+        self.spell_checks_left = QLabel("Spell Check Chars left: ?")
+        self.spellcheck_layout = QHBoxLayout()
+        self.spellcheck_layout.addWidget(self.spell_check_button)
+        self.spellcheck_layout.addWidget(self.spell_checks_left)
 
         # Assemble right panel
         right_layout.addLayout(self.date_layout)
@@ -163,7 +171,7 @@ class ChapterEditorWindow(QMainWindow):
         right_layout.addWidget(self.chapter_notes)
         right_layout.addWidget(self.word_count_label)
         right_layout.addWidget(self.save_chapter_button)
-        right_layout.addWidget(self.spell_check_button)
+        right_layout.addLayout(self.spellcheck_layout)
         splitter.addWidget(right_panel)
 
         splitter.setSizes([150, 500, 300])  # adjust sizes
@@ -637,6 +645,13 @@ class ChapterEditorWindow(QMainWindow):
         self.selector = NotesManagerWindow()
         self.selector.show()
         self.selector.display_note_editor(data)
+
+
+    def spell_check_chapter(self):
+        full_text = self.chapter_text.toPlainText()
+        sentences = self.split_into_sentences(full_text)
+        self.remaining_spellcheck_chars = check_spelling(sentences, self.remaining_spellcheck_chars, self.current_chapter)
+        self.spell_checks_left.setText(f"Spell Check Chars left: {self.remaining_spellcheck_chars}")
     
     def save_chapter(self):
         data = load_chapters()

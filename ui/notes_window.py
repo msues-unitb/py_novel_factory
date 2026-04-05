@@ -205,7 +205,6 @@ class NotesManagerWindow(QMainWindow):
             return
         self.chapter_input.setText(item)
 
-
     def save_note(self):
         if not hasattr(self, "current_note"):
             return
