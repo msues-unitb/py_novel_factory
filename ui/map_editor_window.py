@@ -6,12 +6,12 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QPainter, QPen, QColor, QFont
 from PySide6.QtCore import Qt, QPoint, QPointF
 
-from config import SCREEN_WIDTH, SCREEN_HEIGHT
-from theme_manager import get_theme, connect_theme_changed
-from date_format import DateObj
-from resource_handler import save_map
-from styling import set_standard_stylesheet
-from ui.travel_helper import *
+from core.config import SCREEN_WIDTH, SCREEN_HEIGHT
+from core.theme_manager import get_theme, connect_theme_changed
+from core.date_format import DateObj
+from core.resource_handler import save_map
+from core.styling import set_standard_stylesheet
+from ui.widgets.travel_helper import *
 
 class MapCanvas(QWidget):
     def __init__(self, parent):

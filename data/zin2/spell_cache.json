@@ -1,0 +1,395 @@
+{
+  "bb1327b1f092bd55abe6d5c9b853219bfde001347c26c35845ceea7d6fd1302d": {
+    "sentence": "So lange schon ist mein Fluss versiegt.",
+    "errors": [
+      {
+        "message": "Meinten Sie die Konjunktion „Solange“?",
+        "short": "Bitte prüfen Sie die Getrenntschreibung.",
+        "offset": 0,
+        "length": 8,
+        "replacements": [
+          "Solange"
+        ],
+        "rule_id": "SO_LANG"
+      }
+    ],
+    "clean": false,
+    "checked_at": "2026-04-05T23:13:54.745003+00:00"
+  },
+  "d325c31bc50dfafecf4d3e499b2040b69511ed9d7801e97a38f9ba85c4a492c5": {
+    "sentence": "Aus Gefühlen sind längst Ideen geworden, aus Ideen Träume, und jede Bewegung gestoppt, jede Weichheit dahin.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:54.963063+00:00"
+  },
+  "cfd518438caf5243d069a196c4d8039ea6ee978fa3444812eb63fa64d16ba29b": {
+    "sentence": "Ist es Miasma, oder Wahnsinn?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:56.244165+00:00"
+  },
+  "75ed590ca8aa84b2215b09609a77f4724793535e2beb2ecfd39286d96f5c983f": {
+    "sentence": "Kann man es jemals wissen?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:56.365040+00:00"
+  },
+  "79106791a0768f7d7fa31790c58daa09fcaf55ec6e4c7be2dd5138f0bf4f9924": {
+    "sentence": "Begonnen hat es mit einem roten Sandkorn.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:56.613220+00:00"
+  },
+  "2da2527f7c029415441a41ebe92567d51852c4dd7f7be9af21a25cada906e96b": {
+    "sentence": "In meiner Hand sehe ich es, gefangen in ihrer Falte, beschattet von meinen Fingern.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:56.815384+00:00"
+  },
+  "9e2b76f31ae67af8bc95177d2d836cbceaa949f8e6c2f5e0ce5452ca3df73b2c": {
+    "sentence": "Still ist sein Versprechen von einer Welt hinter dem Meer.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:57.060028+00:00"
+  },
+  "df28b4d92dd633f3e2c2a9e26eb0b94bcd439b980907aeb1a63b082bc52c531e": {
+    "sentence": "Und was es gesehen hat, davon träume ich: Weite Wüsten und kahle Berge, grüne Täler mit klaren Bächen, und Polster im Schatten bunter Segel.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:57.263766+00:00"
+  },
+  "3d265d0fc7645e34b086e22aa5f9f399107f4786b8af99187eb215e4703822e2": {
+    "sentence": "Unbewegt sind die Gesichter jener, aber deutlich.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:57.471837+00:00"
+  },
+  "23f4993fd19410fd47988c57f5db57bb2a7962a8895d07ca1e9726a75de19617": {
+    "sentence": "Deutlicher, als die um mich, deutlicher als mein Spiegelbild.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:57.665031+00:00"
+  },
+  "2055b0eb24240481d8e1f0b5462feca117d238c31701a46cfba0c2d593fef5dc": {
+    "sentence": "Würden sie nur Antwort geben!",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:57.846565+00:00"
+  },
+  "f96dc509621e654ab123988bac08fb2f011037e410d43f96dc5e2ad345dc9873": {
+    "sentence": "Würden sie meinen Namen sprechen, damit ich weiß, dass sie wahrhaftig sind!",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:58.136415+00:00"
+  },
+  "8a8ffba90f1dbd3532da321125e518b32bb7a449a4fbeb9e929fa87e898e300f": {
+    "sentence": "Sind es jene, die Essander Salzhaar riefen?",
+    "errors": [
+      {
+        "message": "Möglicher Tippfehler gefunden.",
+        "short": "Rechtschreibfehler",
+        "offset": 18,
+        "length": 8,
+        "replacements": [
+          "Essener",
+          "Essender",
+          "Einander",
+          "Isländer",
+          "Essanden"
+        ],
+        "rule_id": "GERMAN_SPELLER_RULE"
+      }
+    ],
+    "clean": false,
+    "checked_at": "2026-04-05T23:13:58.417034+00:00"
+  },
+  "aa88f5592f0365dbf0e7b68f95f12faddbf71a7b29ab6bf8516c443cae150809": {
+    "sentence": "Nahmen sie ihm die Furcht vor dem Meer und der Tiefe?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:58.626977+00:00"
+  },
+  "cdf9178cac6ffa7902499747b1829d08248beee8b8dfe3387ce5df2326cc2cfc": {
+    "sentence": "Könnte ich nur zeigen, was ich sehe!",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:13:58.759043+00:00"
+  },
+  "e86341fc951e752abcc3644518764087877786a588fab36163d62dbfc2d7319b": {
+    "sentence": "Könnte ich sie in ein Sandkorn pressen, damit jedem die Sehnsucht so brennt wie mir.",
+    "errors": [
+      {
+        "message": "Falls es sich um eine Frage handelt, sollte sie mit einem Fragezeichen enden.",
+        "short": "",
+        "offset": 83,
+        "length": 1,
+        "replacements": [
+          "?"
+        ],
+        "rule_id": "FRAGEZEICHEN_STATT_PUNKT"
+      }
+    ],
+    "clean": false,
+    "checked_at": "2026-04-05T23:14:00.187224+00:00"
+  },
+  "792e91955099a04f35fe569d1687ceaca8686349f0c3b63182af8bde5f1561e0": {
+    "sentence": "Wer wird das Boot bauen, das uns zu ihnen trägt, wenn nicht wir?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:00.402749+00:00"
+  },
+  "ef646713116ce1a4a860bf5f63c1d8f5d0110796cd318799d1004083d2f19e20": {
+    "sentence": "Wofür sonst erdulden wir die Dürren und Stürme?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:00.656421+00:00"
+  },
+  "2020dd0d2ae6db29b74133e4346ab5f4efcd0252932e8c18cceca498be8a4dc3": {
+    "sentence": "In dem Wasser in meinen Händen schwappt denn der dunkle Traum, in dem morgens die Sonne aufgeht und abends wieder sinkt, und dazwischen ist immer das selbe Fischernetz im Fluge über der selben Strömung und leer ist das Gesicht von jenem, der es wirft und von allen um ihn.",
+    "errors": [
+      {
+        "message": "„dasselbe“ wird zusammengeschrieben.",
+        "short": "Bitte prüfen Sie die Getrenntschreibung.",
+        "offset": 146,
+        "length": 9,
+        "replacements": [
+          "dasselbe"
+        ],
+        "rule_id": "DAS_SELBE"
+      },
+      {
+        "message": "„derselben“ wird zusammengeschrieben.",
+        "short": "Bitte prüfen Sie die Getrenntschreibung.",
+        "offset": 182,
+        "length": 10,
+        "replacements": [
+          "derselben"
+        ],
+        "rule_id": "DAS_SELBE"
+      }
+    ],
+    "clean": false,
+    "checked_at": "2026-04-05T23:14:00.831049+00:00"
+  },
+  "d952c8b9405484c1e7e1494390748e30ed0b7bbdaddad0eb261bcbba84c22d69": {
+    "sentence": "Am selben Ufer sitzen die Kinder; auf den Booten geht das selbe Wort.",
+    "errors": [
+      {
+        "message": "„dasselbe“ wird zusammengeschrieben.",
+        "short": "Bitte prüfen Sie die Getrenntschreibung.",
+        "offset": 54,
+        "length": 9,
+        "replacements": [
+          "dasselbe"
+        ],
+        "rule_id": "DAS_SELBE"
+      }
+    ],
+    "clean": false,
+    "checked_at": "2026-04-05T23:14:01.027655+00:00"
+  },
+  "29b8b6717e230643003a3c59971e65b7f3cbd414a4fefa41f6fdf71365ff279d": {
+    "sentence": "Der Vater rügt den Sohn und der Sohn rügt seinen Sohn, wenn er Vater ist.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:01.316010+00:00"
+  },
+  "f65702088a257bfae4d7120a3e7b0c96cf04fe7757f3f360641d72feabbbb332": {
+    "sentence": "Und zwei Verliebte sehen sich unter der Weide, und nie zuvor - denken sie - war jemand so verliebt wie sie.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:01.530871+00:00"
+  },
+  "1fa14ed86829ccfe3a582a476973dfab83f58942fab7ffc5b55343d62d984a36": {
+    "sentence": "Der Strom aber steht still.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:01.788538+00:00"
+  },
+  "58c80ed42af4c02187e26d7519c2ea8b8d3098812c7f417090cf463cc043896f": {
+    "sentence": "Wie oft habe ich ihn geträumt, wie viel Wehmut hat er in mir geweckt?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:02.031668+00:00"
+  },
+  "364ec08e54942f09eef4a8048cdd2dbcc25860b3852eb354776a7866a82db40b": {
+    "sentence": "In sein Wasser spreche ich es, doch verschwimmt das Gesagte darin, dass es niemand hört.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:02.259237+00:00"
+  },
+  "2eb8e0eb63da271bef48e9b5db4cb220bfdbd2dde2137fe32d1c3ea6bf8a4bb7": {
+    "sentence": "Ein Schrei endlich hallt in dem Traum, den ich in heißem Atem spüre, denn Furcht heißt er.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:02.458509+00:00"
+  },
+  "e4ba8d291df731b271ca614365b9e05ea8447d70b49c9f5de20d38f5f3e7a1dc": {
+    "sentence": "Tief sitzt er in meiner Brust, während die Boote durch die schwarze Nacht fahren und den Fluss mit ihren Feuern schrecken.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:02.656121+00:00"
+  },
+  "7cb2615dd67a360b4612dfd467d83f9b7eab6e75166f36f8ff6ba7dc3b42fb83": {
+    "sentence": "Wo ist das Wasser und das Ufer?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:02.848695+00:00"
+  },
+  "8985ff70e1179bfff4d040ff60f66d7287f955ea08b8d62b9f0d6c73411b523b": {
+    "sentence": "Holz um Holz ist der Käfig, so dicht ist die Fahrt.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:03.049739+00:00"
+  },
+  "22393399e58350d33fe0dec501af6a58756246213daae30874ec10fa8171c60b": {
+    "sentence": "So leicht wird die Heimat aufgegeben.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:03.283256+00:00"
+  },
+  "c9685faa89aa756a4424775c7ad5b9c08e8a014e3923b858299723a4bb140065": {
+    "sentence": "Und auf dem Weg schließen sie sich an, die wir passieren, denn sie sehen den Schweiß auf unserer Stirn.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:03.478712+00:00"
+  },
+  "f6bdfcf139c9e2e9a13e26fe23f224a1fdcd29f32662d517d8024ad14259b8a4": {
+    "sentence": "Faltig sind die Gesichter und die weiten Augen schauen zurück nach Osten, von wo die Geschichten kommen.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:03.693944+00:00"
+  },
+  "02a5ca0aed93572517f1bdd286535fcc30f270238995a256f05667b5c9eb88ae": {
+    "sentence": "So leicht wird die Heimat aufgegeben, dass ein Wort am Ende reicht: Dämon.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:03.899325+00:00"
+  },
+  "7e9368efece571b5cf4155c95896800c8fdf1be5cf71a66377cefa9f416d9d14": {
+    "sentence": "Und in seinem Auge spiegelt sich der Traum, in dem er meinen Namen spricht.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:04.101819+00:00"
+  },
+  "da775695abd62080bb30d6a8417c28da287e7ab266ae0dc90748d10962b9c307": {
+    "sentence": "Blau hebt sich sein Mantel von dem Silber ab, der linke Arm stumpf von der Schulter, der rechte verlängert durch Schwarze Klinge.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:04.297518+00:00"
+  },
+  "ac09bc8e0c4ff923a0c66faf597c0ab0696caeb91e72e251c55e36fc391f9f1c": {
+    "sentence": "Sie spricht zu mir.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:04.513304+00:00"
+  },
+  "1a69687027be0be2df39bb406ea1142fd68d0fec340f139f9796e8f59adde85d": {
+    "sentence": "Sie klagt über die Sonne im Westen.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:04.748739+00:00"
+  },
+  "3f86d17398ff85d5c53f4b0832b598ea6a615c1d57c79946e6b63aa86aba7f2f": {
+    "sentence": "Er aber hasst mich.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:05.021335+00:00"
+  },
+  "d832df9989ebe477ccbbc6dff81e6a961c50973282e29ff008c3f3ac13577f19": {
+    "sentence": "Auf seinen Lippen steht es, in seinen Augen steht es.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:05.231983+00:00"
+  },
+  "9cfda2d2f784be3a3fc1de1e0531e50407e6357c3785049d70a22406a0f5ce59": {
+    "sentence": "Er hasst mich, denn den Träumer nennen sie mich.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:05.458674+00:00"
+  },
+  "f21288b3fb1517fca562fe17be35aa0632cb8d72ad20fafb343d83bc51d295b0": {
+    "sentence": "Hätte ich geahnt, dass sie das Gesprochene erreichen würde - dass sie es so fürchten - geschwiegen hätte ich.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:05.649312+00:00"
+  },
+  "988de30c0e8f0723087f0f6db5e1b4cf3f5cfb683fcb77c5a4e2e9d226fab4b6": {
+    "sentence": "Ist es nicht Wahnsinn bloß?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:05.839551+00:00"
+  },
+  "377cc5070175d9ef6f74b73a6110b4fdbc95e5be956b2b9a1b1b4087c49a3c01": {
+    "sentence": "Auch sie wissen es nicht.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:06.053280+00:00"
+  },
+  "ca727326ba3d0ff25487da317026510bd7815a17f31cb318d1d7efa4ddeab4e6": {
+    "sentence": "Aber die Welt gehört ihnen, welche Gnade also kann man fordern?",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:06.285317+00:00"
+  },
+  "684ecd80b1ff3afc71d7d742099691874ba587990d26c2d6236b8339bd934b8e": {
+    "sentence": "Nie werde ich es erfahren denn.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:06.520402+00:00"
+  },
+  "49bc8d0656ef9ef94e8db6439297dec31dd0659b9fd9ae81e44139c784a81208": {
+    "sentence": "Keine Menschlichkeit ist in diesem Traum.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:07.843732+00:00"
+  },
+  "a7edbbeee7b0e48cc63b169500b82a0a3583b9efb7cc7e12f96cece4f3f250c8": {
+    "sentence": "Ich mag ihn nicht.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:08.090371+00:00"
+  },
+  "7fe9c8eced5de8e2e0ce935258b6baa89543b965d070ab2738d9b038524c1933": {
+    "sentence": "Alles fühlt sich fern an in ihm, als gäbe es keine Sprache mehr und kein Verständnis.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:08.301665+00:00"
+  },
+  "1950bcb08aee93c6295131198bb2f31692447c156751bb193310604b05782c0d": {
+    "sentence": "An den Fingerspitzen spüre ich den letzten Traum, in dem die Kälte um mich spült und das Salz durch mich.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:08.534405+00:00"
+  },
+  "7f461ea71ae196998a17b8a9b766137d52423237f0560756279db4f70e950083": {
+    "sentence": "Blind ist er und taub, doch selig auch, denn ich weiß, dass meine Väter ihn vor mir geträumt haben und allein bin ich endlich nicht.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:08.782759+00:00"
+  },
+  "5f812fbf5f1f8659677b91a0103c46559dd4a8f63cf89620e1edd7f58f87a172": {
+    "sentence": "Vielleicht höre ich ihre Stimmen, wenn der Herzschlag verstummt.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:09.086194+00:00"
+  },
+  "d83b99af7e5d0cea607fadadf79ad6bcdfd8983926a7cfa01a2416c219691213": {
+    "sentence": "Und jene aus der Ferne auch, die das Meer mit uns teilen.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:09.332960+00:00"
+  },
+  "a0327647d3bef68d7bc7501b997fbbd5dd1861b1d9ed391052ee542cc22ca310": {
+    "sentence": "Vielleicht hält die Tiefe die Antworten, die wir suchen.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:09.578070+00:00"
+  },
+  "b8ec35d82233e0a50c9ba0b94fff7ea98e129e0711de6825403b64a2cf6ded8e": {
+    "sentence": "Vielleicht kann ich es dir irgendwann sagen.",
+    "errors": [],
+    "clean": true,
+    "checked_at": "2026-04-05T23:14:09.807826+00:00"
+  }
+}

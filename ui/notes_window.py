@@ -1,21 +1,24 @@
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, QMainWindow, QLineEdit, QTextEdit, QCheckBox, QComboBox, QFormLayout, QStackedWidget, QInputDialog
+    QWidget, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, QMainWindow,
+    QLineEdit, QTextEdit, QCheckBox, QComboBox, QFormLayout, QStackedWidget,
+    QInputDialog, QLabel,
 )
 from PySide6.QtGui import QColor
 
-from theme_manager import get_theme, connect_theme_changed
-from config import SCREEN_HEIGHT, SCREEN_WIDTH, CHAPTER_ODT_PATH, BASE_PROJ
-from odt_parser import extract_chapters_from_odt
-from resource_handler import load_note, load_notes, save_note, delete_note
-from styling import apply_input_border, set_standard_stylesheet
+from core.theme_manager import get_theme, connect_theme_changed
+from core.config import SCREEN_HEIGHT, SCREEN_WIDTH, BASE_PROJ
+from core.odt_parser import extract_chapters_from_odt
+from core.resource_handler import (
+    load_note, load_notes, save_note, delete_note, get_odt_path,
+)
+from core.styling import apply_input_border, set_standard_stylesheet, style_window_base
 
-CHAPTER_ODT_PATH = CHAPTER_ODT_PATH[BASE_PROJ]
 
 class NotesManagerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Manage Notes")
-        self.setMinimumSize(SCREEN_WIDTH // 2.5, SCREEN_HEIGHT // 2.5)
+        self.setMinimumSize(int(SCREEN_WIDTH // 2.5), int(SCREEN_HEIGHT // 2.5))
 
         self.theme = get_theme()
         self.setup_parts = {}
@@ -23,6 +26,8 @@ class NotesManagerWindow(QMainWindow):
         self.central_widget = QWidget()
         self.setCentralWidget(self.central_widget)
         self.main_layout = QHBoxLayout(self.central_widget)
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        self.main_layout.setSpacing(0)
 
         self.build_left_panel()
         self.build_right_panel()
@@ -31,12 +36,12 @@ class NotesManagerWindow(QMainWindow):
         self.apply_theme()
         connect_theme_changed(self.on_theme_changed)
 
-
     def build_left_panel(self):
         left_panel = QVBoxLayout()
+        left_panel.setContentsMargins(12, 12, 12, 12)
+        left_panel.setSpacing(8)
 
         self.search_input = QLineEdit()
-        self.search_input.setCursorPosition(0)
         self.search_input.setPlaceholderText("Search by name or title...")
         self.search_input.textChanged.connect(self.load_notes)
 
@@ -47,10 +52,15 @@ class NotesManagerWindow(QMainWindow):
         self.include_archived_checkbox = QCheckBox("Include Archived")
         self.include_archived_checkbox.setChecked(False)
         self.include_archived_checkbox.stateChanged.connect(self.load_notes)
-        set_standard_stylesheet(self.include_archived_checkbox)
+
+        odt_path = get_odt_path()
+        try:
+            chapter_titles = [c["title"] for c in extract_chapters_from_odt(odt_path)]
+        except Exception:
+            chapter_titles = []
 
         self.chapter_filter = QComboBox()
-        self.chapter_filter.addItems(["All Chapters"] + [c["title"] for c in extract_chapters_from_odt(CHAPTER_ODT_PATH)])
+        self.chapter_filter.addItems(["All Chapters"] + chapter_titles)
         self.chapter_filter.currentTextChanged.connect(self.load_notes)
 
         self.note_list_widget = QListWidget()
@@ -63,38 +73,46 @@ class NotesManagerWindow(QMainWindow):
         self.add_todo_button.clicked.connect(self.add_todo)
 
         self.close_button = QPushButton("Close")
-        self.close_button.clicked.connect(self.go_back_to_landing)
+        self.close_button.clicked.connect(self.close)
 
-        for widget in [self.search_input, self.type_filter, self.chapter_filter, self.note_list_widget]:
+        for widget in [self.search_input, self.type_filter, self.chapter_filter]:
             apply_input_border(widget)
+        apply_input_border(self.note_list_widget)
+        set_standard_stylesheet(self.include_archived_checkbox)
 
-        for widget in [self.search_input, self.type_filter, self.chapter_filter, self.include_archived_checkbox, self.note_list_widget, self.add_note_button, self.add_todo_button, self.close_button]:
+        for widget in [
+            self.search_input, self.type_filter, self.chapter_filter,
+            self.include_archived_checkbox, self.note_list_widget,
+            self.add_note_button, self.add_todo_button, self.close_button,
+        ]:
             left_panel.addWidget(widget)
 
         left_container = QWidget()
         left_container.setLayout(left_panel)
         set_standard_stylesheet(left_container, "side_panel")
-        self.main_layout.addWidget(left_container, 1)
-
+        left_container.setFixedWidth(280)
+        self.main_layout.addWidget(left_container)
 
     def build_right_panel(self):
         self.form_area = QStackedWidget()
         self.right_panel = QVBoxLayout()
+        self.right_panel.setContentsMargins(16, 16, 16, 16)
+        self.right_panel.setSpacing(8)
         self.right_panel.addWidget(self.form_area)
 
+        btn_row = QHBoxLayout()
         self.save_button = QPushButton("Save")
         self.save_button.clicked.connect(self.save_note)
         self.delete_button = QPushButton("Delete")
         self.delete_button.clicked.connect(self.delete_note)
-
-        self.right_panel.addWidget(self.save_button)
-        self.right_panel.addWidget(self.delete_button)
+        btn_row.addWidget(self.save_button)
+        btn_row.addWidget(self.delete_button)
+        self.right_panel.addLayout(btn_row)
 
         right_container = QWidget()
         right_container.setLayout(self.right_panel)
         set_standard_stylesheet(right_container, "canvas")
-        self.main_layout.addWidget(right_container, 3)
-
+        self.main_layout.addWidget(right_container, 1)
 
     def handle_note_clicked(self, item):
         self.current_note = item.text()
@@ -102,11 +120,11 @@ class NotesManagerWindow(QMainWindow):
         if note_data:
             self.display_note_editor(note_data)
 
-
     def display_note_editor(self, note):
         self.form_area.hide()
         self.form_area = QStackedWidget()
         form_layout = QFormLayout()
+        form_layout.setSpacing(8)
 
         self.note_type = note.get("type")
 
@@ -116,18 +134,18 @@ class NotesManagerWindow(QMainWindow):
         self.chapter_input.setCursorPosition(0)
         self.sentence_input = QLineEdit(note.get("sentence", ""))
         self.sentence_input.setCursorPosition(0)
+
         if self.note_type != "todo":
             self.description_input = QLineEdit(note.get("description", ""))
             self.description_input.setCursorPosition(0)
         else:
             self.description_input = QTextEdit(note.get("description", ""))
 
-        # Make chapter and sentence inputs read-only
         self.chapter_input.setReadOnly(True)
         self.sentence_input.setReadOnly(True)
 
-        for input_widget in [self.name_input, self.chapter_input, self.sentence_input, self.description_input]:
-            apply_input_border(input_widget)
+        for w in [self.name_input, self.chapter_input, self.sentence_input, self.description_input]:
+            apply_input_border(w)
 
         self.archived_checkbox = QCheckBox("Archived")
         self.archived_checkbox.setChecked(note.get("archived", False))
@@ -146,37 +164,21 @@ class NotesManagerWindow(QMainWindow):
 
         elif self.note_type == "setup":
             self.setup_parts = {}
-
-            # Reinforcement part
-            self.setup_parts["reinforced"] = {
-                "chapter": QLineEdit(note.get("reinforced", {}).get("chapter", "")),
-                "sentence": QLineEdit(note.get("reinforced", {}).get("sentence", "")),
-                "desc": QLineEdit(note.get("reinforced", {}).get("description", ""))
-            }
-            self.setup_parts["reinforced"]["chapter"].setCursorPosition(0)
-            self.setup_parts["reinforced"]["sentence"].setCursorPosition(0)
-            self.setup_parts["reinforced"]["desc"].setCursorPosition(0)
-
-            # Fulfilled part
-            self.setup_parts["resolved"] = {
-                "chapter": QLineEdit(note.get("resolved", {}).get("chapter", "")),
-                "sentence": QLineEdit(note.get("resolved", {}).get("sentence", "")),
-                "desc": QLineEdit(note.get("resolved", {}).get("description", ""))
-            }
-            self.setup_parts["resolved"]["chapter"].setCursorPosition(0)
-            self.setup_parts["resolved"]["sentence"].setCursorPosition(0)
-            self.setup_parts["resolved"]["desc"].setCursorPosition(0)
-
             for state in ["reinforced", "resolved"]:
-                parts = self.setup_parts[state]
-                # Make chapter and sentence read-only
-                parts["chapter"].setReadOnly(True)
-                parts["sentence"].setReadOnly(True)
-                for w in parts.values():
+                self.setup_parts[state] = {
+                    "chapter": QLineEdit(note.get(state, {}).get("chapter", "")),
+                    "sentence": QLineEdit(note.get(state, {}).get("sentence", "")),
+                    "desc": QLineEdit(note.get(state, {}).get("description", "")),
+                }
+                for key in ["chapter", "sentence"]:
+                    self.setup_parts[state][key].setReadOnly(True)
+                    self.setup_parts[state][key].setCursorPosition(0)
+                self.setup_parts[state]["desc"].setCursorPosition(0)
+                for w in self.setup_parts[state].values():
                     apply_input_border(w)
-                form_layout.addRow(f"{state.title()} Chapter", parts["chapter"])
-                form_layout.addRow(f"{state.title()} Sentence", parts["sentence"])
-                form_layout.addRow(f"{state.title()} Description", parts["desc"])
+                form_layout.addRow(f"{state.title()} Chapter", self.setup_parts[state]["chapter"])
+                form_layout.addRow(f"{state.title()} Sentence", self.setup_parts[state]["sentence"])
+                form_layout.addRow(f"{state.title()} Description", self.setup_parts[state]["desc"])
 
         elif self.note_type == "todo":
             self.todo_done = QCheckBox("Done")
@@ -185,7 +187,8 @@ class NotesManagerWindow(QMainWindow):
             form_layout.addRow(self.todo_done)
 
         if self.sentence_input.text() == "-":
-            self.add_chapter_button = QPushButton("Assign Chapter" if self.chapter_input.text() == "-" else "Change Chapter")
+            lbl = "Assign Chapter" if self.chapter_input.text() == "-" else "Change Chapter"
+            self.add_chapter_button = QPushButton(lbl)
             self.add_chapter_button.clicked.connect(self.choose_chapter)
             set_standard_stylesheet(self.add_chapter_button)
             form_layout.addWidget(self.add_chapter_button)
@@ -197,26 +200,27 @@ class NotesManagerWindow(QMainWindow):
         self.right_panel.insertWidget(0, self.form_area)
         self.form_area.show()
 
-
     def choose_chapter(self):
         chapters = [self.chapter_filter.itemText(i) for i in range(1, self.chapter_filter.count())]
-        item, ok = QInputDialog.getItem(self, "Assign Chapter", "Select a Chapter to assign", chapters, editable=False)
-        if not ok:
-            return
-        self.chapter_input.setText(item)
-
+        item, ok = QInputDialog.getItem(self, "Assign Chapter", "Select a Chapter:", chapters, editable=False)
+        if ok:
+            self.chapter_input.setText(item)
 
     def save_note(self):
         if not hasattr(self, "current_note"):
             return
-        
+
         new_data = {
             "type": self.note_type,
             "name": self.name_input.text(),
             "chapter": self.chapter_input.text(),
             "sentence": self.sentence_input.text(),
             "archived": self.archived_checkbox.isChecked(),
-            "description": self.description_input.text() if isinstance(self.description_input, QLineEdit) else self.description_input.toPlainText(),
+            "description": (
+                self.description_input.text()
+                if isinstance(self.description_input, QLineEdit)
+                else self.description_input.toPlainText()
+            ),
         }
 
         if self.note_type == "note":
@@ -226,42 +230,31 @@ class NotesManagerWindow(QMainWindow):
                 new_data[state] = {
                     "chapter": self.setup_parts[state]["chapter"].text(),
                     "sentence": self.setup_parts[state]["sentence"].text(),
-                    "description": self.setup_parts[state]["desc"].text()
+                    "description": self.setup_parts[state]["desc"].text(),
                 }
         elif self.note_type == "todo":
             new_data["done"] = self.todo_done.isChecked()
 
         save_note(self.current_note or self.name_input.text(), new_data)
-
         self.load_notes()
 
-
     def add_note(self):
-        note = {}
-        note["type"] = "note"
-        note["chapter"] = "-"
-        note["sentence"] = "-"
+        note = {"type": "note", "chapter": "-", "sentence": "-"}
         self.current_note = None
         self.display_note_editor(note)
 
-    
     def add_todo(self):
-        note = {}
-        note["type"] = "todo"
-        note["chapter"] = "-"
-        note["sentence"] = "-"
+        note = {"type": "todo", "chapter": "-", "sentence": "-"}
         self.current_note = None
         self.display_note_editor(note)
-
 
     def delete_note(self):
         try:
             delete_note(self.current_note)
             self.load_notes()
             self.form_area.hide()
-        except:
+        except Exception:
             pass
-
 
     def load_notes(self):
         self.note_list_widget.clear()
@@ -270,34 +263,23 @@ class NotesManagerWindow(QMainWindow):
         chapter_filter = self.chapter_filter.currentText()
         include_archived = self.include_archived_checkbox.isChecked()
 
-        type_filter = type_filter.lower() if type_filter != "All Types" and type_filter is not None else None
-        notes = load_notes(type=type_filter)
+        type_key = type_filter.lower() if type_filter != "All Types" else None
+        notes = load_notes(type=type_key)
         for file, data in notes:
             name = data.get("name", "")
-            is_archived = data.get("archived", False)
-
-            if not include_archived and is_archived:
+            if not include_archived and data.get("archived", False):
                 continue
-            if ( (search_text in name.lower()) or search_text in file) \
-                and (chapter_filter == "All Chapters" or data.get("chapter") == chapter_filter):
+            name_match = search_text in name.lower() or search_text in file
+            chapter_match = chapter_filter == "All Chapters" or data.get("chapter") == chapter_filter
+            if name_match and chapter_match:
                 self.note_list_widget.addItem(file.replace(".json", ""))
-                
-
-    def go_back_to_landing(self):
-        self.close()
-
 
     def apply_theme(self):
-        theme = self.theme
-        self.setAutoFillBackground(True)
-        p = self.palette()
-        p.setColor(self.backgroundRole(), QColor(theme["BG"]))
-        self.setPalette(p)
-
-        for btn in [self.close_button, self.save_button, self.delete_button, self.add_note_button, self.add_todo_button]:
+        style_window_base(self)
+        for btn in [self.close_button, self.save_button, self.delete_button,
+                    self.add_note_button, self.add_todo_button]:
             set_standard_stylesheet(btn)
-            
 
-    def on_theme_changed(self, new_theme_name):
+    def on_theme_changed(self, _):
         self.theme = get_theme()
         self.apply_theme()
