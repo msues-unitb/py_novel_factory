@@ -1,0 +1,9 @@
+{
+    "type": "todo",
+    "name": "Vor dem Punkt sollte kein Leerzeichen stehen. \".\"",
+    "chapter": "Kapitel I - Trefang aus dem Norden",
+    "sentence": ".",
+    "archived": false,
+    "done": false,
+    "description": "Vor dem Punkt sollte kein Leerzeichen stehen.\nSuggestions: ."
+}

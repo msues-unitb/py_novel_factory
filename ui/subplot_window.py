@@ -30,7 +30,7 @@ STATUS_COLORS = {
 class SubplotWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Subplot Tracker")
+        self.setWindowTitle(lit("title", "subplot"))
         self.setMinimumSize(int(SCREEN_WIDTH * 0.65), int(SCREEN_HEIGHT * 0.65))
 
         self.current_subplot = None
@@ -65,18 +65,18 @@ class SubplotWindow(QMainWindow):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        header = QLabel("SUBPLOTS")
+        header = QLabel(lit("title", "subplot"))
         set_standard_stylesheet(header, "section_label")
         layout.addWidget(header)
 
         self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("Filter subplots...")
+        self.search_input.setPlaceholderText(lit("filter_placeholder", "subplot"))
         apply_input_border(self.search_input)
         self.search_input.textChanged.connect(self.load_subplot_list)
         layout.addWidget(self.search_input)
 
         self.status_filter = QComboBox()
-        self.status_filter.addItem("All Statuses")
+        self.status_filter.addItem(lit("all_statuses", "subplot"))
         self.status_filter.addItems(STATUSES)
         set_standard_stylesheet(self.status_filter, "combobox")
         self.status_filter.currentTextChanged.connect(self.load_subplot_list)
@@ -87,12 +87,12 @@ class SubplotWindow(QMainWindow):
         self.subplot_list.itemClicked.connect(self.handle_subplot_clicked)
         layout.addWidget(self.subplot_list, 1)
 
-        self.add_btn = QPushButton("+ New Subplot")
+        self.add_btn = QPushButton(lit("new_subplot", "subplot"))
         set_standard_stylesheet(self.add_btn, "accent_button")
         self.add_btn.clicked.connect(self.add_subplot)
         layout.addWidget(self.add_btn)
 
-        self.delete_btn = QPushButton("Delete Subplot")
+        self.delete_btn = QPushButton(lit("delete_subplot", "subplot"))
         set_standard_stylesheet(self.delete_btn)
         self.delete_btn.clicked.connect(self.delete_current_subplot)
         self.delete_btn.setEnabled(False)
@@ -116,7 +116,7 @@ class SubplotWindow(QMainWindow):
         self.detail_layout.setSpacing(12)
 
         # Placeholder when nothing selected
-        self.placeholder_lbl = QLabel("Select a subplot or create a new one.")
+        self.placeholder_lbl = QLabel(lit("placeholder", "subplot"))
         self.placeholder_lbl.setAlignment(Qt.AlignCenter)
         set_standard_stylesheet(self.placeholder_lbl)
         self.detail_layout.addWidget(self.placeholder_lbl)
@@ -127,7 +127,7 @@ class SubplotWindow(QMainWindow):
         form_layout.setSpacing(10)
 
         # --- Name ---
-        name_lbl = QLabel("NAME")
+        name_lbl = QLabel(lit("name", "subplot"))
         set_standard_stylesheet(name_lbl, "section_label")
         form_layout.addWidget(name_lbl)
         self.name_input = QLineEdit()
@@ -135,7 +135,7 @@ class SubplotWindow(QMainWindow):
         form_layout.addWidget(self.name_input)
 
         # --- Status ---
-        status_lbl = QLabel("STATUS")
+        status_lbl = QLabel(lit("status", "subplot"))
         set_standard_stylesheet(status_lbl, "section_label")
         form_layout.addWidget(status_lbl)
         self.status_combo = QComboBox()
@@ -144,7 +144,7 @@ class SubplotWindow(QMainWindow):
         form_layout.addWidget(self.status_combo)
 
         # --- Tags (chip system) ---
-        tags_lbl = QLabel("TAGS")
+        tags_lbl = QLabel(lit("tags", "subplot"))
         set_standard_stylesheet(tags_lbl, "section_label")
         form_layout.addWidget(tags_lbl)
 
@@ -157,11 +157,11 @@ class SubplotWindow(QMainWindow):
 
         tag_add_row = QHBoxLayout()
         self.new_tag_input = QLineEdit()
-        self.new_tag_input.setPlaceholderText("New tag…")
+        self.new_tag_input.setPlaceholderText(lit("new_tag_placeholder", "subplot"))
         self.new_tag_input.setFixedWidth(160)
         apply_input_border(self.new_tag_input)
         self.new_tag_input.returnPressed.connect(self._add_tag_from_input)
-        _tag_add_btn = QPushButton("Add Tag")
+        _tag_add_btn = QPushButton(lit("add_tag", "subplot"))
         set_standard_stylesheet(_tag_add_btn)
         _tag_add_btn.clicked.connect(self._add_tag_from_input)
         tag_add_row.addWidget(self.new_tag_input)
@@ -170,19 +170,17 @@ class SubplotWindow(QMainWindow):
         form_layout.addLayout(tag_add_row)
 
         # --- Description ---
-        desc_lbl = QLabel("DESCRIPTION")
+        desc_lbl = QLabel(lit("description", "subplot"))
         set_standard_stylesheet(desc_lbl, "section_label")
         form_layout.addWidget(desc_lbl)
         self.description_edit = QTextEdit()
-        self.description_edit.setPlaceholderText(
-            "Describe this subplot: its nature, what it's about, why it matters to the story..."
-        )
+        self.description_edit.setPlaceholderText(lit("description_placeholder", "subplot"))
         set_standard_stylesheet(self.description_edit, "text_edit")
         self.description_edit.setFixedHeight(100)
         form_layout.addWidget(self.description_edit)
 
         # --- Span: Acts ---
-        acts_lbl = QLabel("ACTS INVOLVED")
+        acts_lbl = QLabel(lit("acts_involved", "subplot"))
         set_standard_stylesheet(acts_lbl, "section_label")
         form_layout.addWidget(acts_lbl)
         acts_row = QHBoxLayout()
@@ -203,7 +201,7 @@ class SubplotWindow(QMainWindow):
             self.acts_list.addItem(act)
 
         # --- Span: Chapters ---
-        chaps_lbl = QLabel("CHAPTERS INVOLVED")
+        chaps_lbl = QLabel(lit("chapters_involved", "subplot"))
         set_standard_stylesheet(chaps_lbl, "section_label")
         form_layout.addWidget(chaps_lbl)
         self.chapters_list = QListWidget()
@@ -221,11 +219,11 @@ class SubplotWindow(QMainWindow):
         form_layout.addWidget(sep)
 
         beats_hdr = QHBoxLayout()
-        beats_lbl = QLabel("STORY BEATS")
+        beats_lbl = QLabel(lit("beats", "subplot"))
         set_standard_stylesheet(beats_lbl, "section_label")
         beats_hdr.addWidget(beats_lbl)
         beats_hdr.addStretch()
-        self.add_beat_btn = QPushButton("+ Beat")
+        self.add_beat_btn = QPushButton(lit("add_beat", "subplot"))
         set_standard_stylesheet(self.add_beat_btn)
         self.add_beat_btn.clicked.connect(self.add_beat)
         beats_hdr.addWidget(self.add_beat_btn)
@@ -242,7 +240,7 @@ class SubplotWindow(QMainWindow):
         set_standard_stylesheet(sep2)
         form_layout.addWidget(sep2)
 
-        self.save_btn = QPushButton("Save Subplot")
+        self.save_btn = QPushButton(lit("save", "subplot"))
         set_standard_stylesheet(self.save_btn, "accent_button")
         self.save_btn.clicked.connect(self.save_subplot)
         form_layout.addWidget(self.save_btn)
@@ -273,7 +271,7 @@ class SubplotWindow(QMainWindow):
 
         # Chapter selector
         chapter_combo = QComboBox()
-        chapter_combo.addItem("— Chapter —")
+        chapter_combo.addItem(lit("chapter_placeholder", "subplot"))
         for ch in self.all_chapters:
             chapter_combo.addItem(ch["title"])
         set_standard_stylesheet(chapter_combo, "combobox")
@@ -284,7 +282,7 @@ class SubplotWindow(QMainWindow):
                 chapter_combo.setCurrentIndex(idx)
 
         note_edit = QLineEdit()
-        note_edit.setPlaceholderText("Beat description...")
+        note_edit.setPlaceholderText(lit("beat_placeholder", "subplot"))
         apply_input_border(note_edit)
         note_edit.setText(beat_data.get("note", ""))
 
@@ -378,7 +376,7 @@ class SubplotWindow(QMainWindow):
             self._add_beat_row(beat)
 
     def add_subplot(self):
-        name, ok = QInputDialog.getText(self, "New Subplot", "Subplot name:")
+        name, ok = QInputDialog.getText(self, lit("new_subplot", "subplot"), lit("name", "subplot") + ":")
         if not ok or not name.strip():
             return
         name = name.strip()

@@ -4,13 +4,13 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QPushButton, QLineEdit, QListWidgetItem, QMessageBox,
     QInputDialog, QScrollArea, QSplitter, QFormLayout, QComboBox,
 )
-from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap, QColor
 from PySide6.QtCore import Qt
 
 from core.theme_manager import get_theme, connect_theme_changed
 from core.config import SCREEN_WIDTH, SCREEN_HEIGHT
 from core.resource_handler import (
-    load_character_names, load_character_changes, load_character,
+    load_characters, load_character_names, load_character_changes, load_character,
     load_headshot, save_character, save_character_evolution,
     add_character, delete_character,
 )
@@ -134,18 +134,18 @@ class CharacterEditorWindow(QMainWindow):
         top_row.addWidget(self.headshot_label)
 
         desc_col = QVBoxLayout()
-        base_lbl = QLabel("Base Description")
+        base_lbl = QLabel(lit("base_description", "character"))
         set_standard_stylesheet(base_lbl, "section_label")
         desc_col.addWidget(base_lbl)
         self.description_edit = QTextEdit()
-        self.description_edit.setPlaceholderText("Character base description...")
+        self.description_edit.setPlaceholderText(lit("base_description_placeholder", "character"))
         set_standard_stylesheet(self.description_edit, "text_edit")
         desc_col.addWidget(self.description_edit)
         top_row.addLayout(desc_col, 1)
         detail_layout.addLayout(top_row)
 
         # Timeline entry fields
-        entry_lbl = QLabel("TIMELINE ENTRY")
+        entry_lbl = QLabel(lit("timeline_entry", "character"))
         set_standard_stylesheet(entry_lbl, "section_label")
         detail_layout.addWidget(entry_lbl)
 
@@ -157,11 +157,11 @@ class CharacterEditorWindow(QMainWindow):
         set_standard_stylesheet(self.timestamp_input, "line_edit")
 
         self.evolution_name_input = QLineEdit()
-        self.evolution_name_input.setPlaceholderText("Entry label (e.g. 'After the Battle')")
+        self.evolution_name_input.setPlaceholderText(lit("entry_name_placeholder", "character"))
         set_standard_stylesheet(self.evolution_name_input, "line_edit")
 
         self.appearance_input = QTextEdit()
-        self.appearance_input.setPlaceholderText("Physical appearance (one aspect per line)")
+        self.appearance_input.setPlaceholderText(lit("appearance_placeholder", "character"))
         set_standard_stylesheet(self.appearance_input, "text_edit")
         self.appearance_input.setFixedHeight(80)
 
@@ -202,25 +202,25 @@ class CharacterEditorWindow(QMainWindow):
         set_standard_stylesheet(self.location_input, "line_edit")
 
         self.inventory_input = QTextEdit()
-        self.inventory_input.setPlaceholderText("Notable items (one per line)")
+        self.inventory_input.setPlaceholderText(lit("inventory_placeholder", "character"))
         set_standard_stylesheet(self.inventory_input, "text_edit")
         self.inventory_input.setFixedHeight(70)
 
         self.status_input = QTextEdit()
-        self.status_input.setPlaceholderText("Status notes (one per line)")
+        self.status_input.setPlaceholderText(lit("status_placeholder", "character"))
         set_standard_stylesheet(self.status_input, "text_edit")
         self.status_input.setFixedHeight(70)
 
         for label, widget in [
-            ("Timestamp", self.timestamp_input),
-            ("Entry Name", self.evolution_name_input),
-            ("Appearance", self.appearance_input),
-            ("Destination", self.destination_input),
-            ("Motivation", self.motivation_input),
-            ("Company", self.company_input),
-            ("Location", self.location_input),
-            ("Inventory", self.inventory_input),
-            ("Status", self.status_input),
+            (lit("timestamp", "character"), self.timestamp_input),
+            (lit("entry_name", "character"), self.evolution_name_input),
+            (lit("appearance", "character"), self.appearance_input),
+            (lit("destination", "character"), self.destination_input),
+            (lit("motivation", "character"), self.motivation_input),
+            (lit("company", "character"), self.company_input),
+            (lit("location", "character"), self.location_input),
+            (lit("inventory", "character"), self.inventory_input),
+            (lit("status", "character"), self.status_input),
         ]:
             lbl = QLabel(label)
             set_standard_stylesheet(lbl, "section_label")
@@ -244,19 +244,26 @@ class CharacterEditorWindow(QMainWindow):
     # -----------------------------------------------------------------------
 
     def load_character_list(self):
+        fg = QColor(get_theme()['TEXT_COLOR'])
         self.character_list.clear()
-        for name in load_character_names():
-            self.character_list.addItem(QListWidgetItem(name))
+        for c in load_characters():
+            short = c.get("name", "")
+            full = c.get("full_name", "")
+            display = f"{short} ({full})" if full and full != short else short
+            item = QListWidgetItem(display)
+            item.setData(Qt.UserRole, short)
+            item.setForeground(fg)
+            self.character_list.addItem(item)
 
     def add_new_character(self):
-        name, ok = QInputDialog.getText(self, "New Character", "Character short name:")
+        name, ok = QInputDialog.getText(self, lit("new_char_dialog", "character"), lit("short_name_label", "character"))
         if not ok or not name.strip():
             return
         name = name.strip()
         if name in load_character_names():
-            QMessageBox.warning(self, "Exists", f"A character named '{name}' already exists.")
+            QMessageBox.warning(self, lit("delete_character", "character"), f"A character named '{name}' already exists.")
             return
-        full_name, ok2 = QInputDialog.getText(self, "Full Name", "Full name (leave blank to use short name):")
+        full_name, ok2 = QInputDialog.getText(self, lit("full_name_dialog", "character"), lit("full_name_label", "character"))
         if not ok2:
             return
         char_data = {
@@ -270,17 +277,19 @@ class CharacterEditorWindow(QMainWindow):
         save_character_evolution(name, [])
         self.load_character_list()
         # Select the new character
-        items = self.character_list.findItems(name, Qt.MatchExactly)
-        if items:
-            self.character_list.setCurrentItem(items[0])
-            self.handle_character_selection(items[0])
+        for i in range(self.character_list.count()):
+            item = self.character_list.item(i)
+            if item.data(Qt.UserRole) == name:
+                self.character_list.setCurrentItem(item)
+                self.handle_character_selection(item)
+                break
 
     def delete_current_character(self):
         if not self.current_character:
             return
         name = self.current_character["base"].get("name", "")
-        reply = QMessageBox.question(self, "Delete Character",
-                                     f"Delete '{name}'? This cannot be undone.",
+        reply = QMessageBox.question(self, lit("delete_character", "character"),
+                                     lit("delete_char_msg", "character").format(name=name),
                                      QMessageBox.Yes | QMessageBox.No)
         if reply == QMessageBox.Yes:
             delete_character(name)
@@ -290,7 +299,7 @@ class CharacterEditorWindow(QMainWindow):
             self.load_character_list()
 
     def handle_character_selection(self, item):
-        name = item.text()
+        name = item.data(Qt.UserRole) or item.text().split(" (")[0]
         base_data = load_character(name)
         evolution_data = load_character_changes(name) or []
         self.current_character = {"base": base_data or {}, "evolution": evolution_data}
@@ -306,16 +315,19 @@ class CharacterEditorWindow(QMainWindow):
             self.headshot_label.setPixmap(load_headshot(headshot_file))
         else:
             self.headshot_label.clear()
-            self.headshot_label.setText("No image")
+            self.headshot_label.setText(lit("no_image", "character"))
             self.headshot_label.setAlignment(Qt.AlignCenter)
 
         self.description_edit.setText(char["base"].get("description", ""))
 
+        fg = QColor(get_theme()['TEXT_COLOR'])
         self.timeline_list.clear()
         for entry in char["evolution"]:
             ts = entry.get("timestamp", "?")
-            name = entry.get("name", "Unnamed")
-            self.timeline_list.addItem(f"{ts} — {name}")
+            name = entry.get("name", lit("unnamed", "character"))
+            tl_item = QListWidgetItem(f"{ts} — {name}")
+            tl_item.setForeground(fg)
+            self.timeline_list.addItem(tl_item)
 
         self.current_timeline_entry = None
         self.current_timeline_index = None
@@ -327,7 +339,7 @@ class CharacterEditorWindow(QMainWindow):
             return
         new_entry = {
             "timestamp": "",
-            "name": "New Entry",
+            "name": lit("new_entry_name", "character"),
             "appearance": [],
             "destination": "",
             "motivation": "",
@@ -338,14 +350,16 @@ class CharacterEditorWindow(QMainWindow):
         }
         self.current_character["evolution"].append(new_entry)
         idx = len(self.current_character["evolution"]) - 1
-        self.timeline_list.addItem(f" — New Entry")
+        ne = QListWidgetItem(f" — New Entry")
+        ne.setForeground(QColor(get_theme()['TEXT_COLOR']))
+        self.timeline_list.addItem(ne)
         self.timeline_list.setCurrentRow(idx)
         self.load_timeline_entry(self.timeline_list.item(idx))
 
     def delete_timeline_entry(self):
         if self.current_timeline_index is None:
             return
-        reply = QMessageBox.question(self, "Delete Entry", "Delete this timeline entry?",
+        reply = QMessageBox.question(self, lit("delete_entry", "character"), lit("delete_entry_msg", "character"),
                                      QMessageBox.Yes | QMessageBox.No)
         if reply == QMessageBox.Yes:
             self.current_character["evolution"].pop(self.current_timeline_index)
@@ -366,9 +380,12 @@ class CharacterEditorWindow(QMainWindow):
         self.appearance_input.setPlainText("\n".join(entry.get("appearance", [])))
         self.destination_input.setText(entry.get("destination", ""))
         self.motivation_input.setPlainText(entry.get("motivation", ""))
+        fg = QColor(get_theme()['TEXT_COLOR'])
         self.company_list.clear()
         for member in entry.get("company", []):
-            self.company_list.addItem(member)
+            ci = QListWidgetItem(member)
+            ci.setForeground(fg)
+            self.company_list.addItem(ci)
         self.location_input.setText(entry.get("location", ""))
         self.inventory_input.setPlainText(entry.get("inventory", ""))
         self.status_input.setPlainText("\n".join(entry.get("status", [])))
@@ -409,7 +426,7 @@ class CharacterEditorWindow(QMainWindow):
             self.current_timeline_entry = updated
             # Refresh timeline list label
             ts = updated["timestamp"] or "?"
-            name = updated["name"] or "Unnamed"
+            name = updated["name"] or lit("unnamed", "character")
             self.timeline_list.item(self.current_timeline_index).setText(f"{ts} — {name}")
 
         char_name = self.current_character["base"].get("name", "")
@@ -421,9 +438,11 @@ class CharacterEditorWindow(QMainWindow):
         if not available:
             QMessageBox.information(self, "No characters", "No other characters available.")
             return
-        name, ok = QInputDialog.getItem(self, "Add to Company", "Choose character:", available, 0, False)
+        name, ok = QInputDialog.getItem(self, lit("add_to_company", "character"), lit("choose_character", "character"), available, 0, False)
         if ok and name:
-            self.company_list.addItem(name)
+            ci = QListWidgetItem(name)
+            ci.setForeground(QColor(get_theme()['TEXT_COLOR']))
+            self.company_list.addItem(ci)
 
     def _remove_company_member(self):
         row = self.company_list.currentRow()

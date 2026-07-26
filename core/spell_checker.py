@@ -170,10 +170,14 @@ def _call_languagetool(sentence: str, language: str) -> list:
         import urllib.request
         import urllib.parse
 
+        # UNPAIRED_BRACKETS fires on sentences with an orphan closing quote
+        # (when the opening quote is in a preceding sentence).  These are
+        # structural false-positives when checking sentences in isolation.
         data = urllib.parse.urlencode({
             "text": sentence,
             "language": language,
             "enabledOnly": "false",
+            "disabledRules": "UNPAIRED_BRACKETS",
         }).encode("utf-8")
 
         req = urllib.request.Request(

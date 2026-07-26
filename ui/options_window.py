@@ -3,6 +3,7 @@ from PySide6.QtCore import Signal
 
 from core.theme_manager import theme_manager, set_theme, get_theme
 from core.styling import set_standard_stylesheet
+from core.localization import lit
 import core.config as config
 
 
@@ -11,7 +12,7 @@ class OptionsWindow(QMainWindow):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Options")
+        self.setWindowTitle(lit("options"))
         self.setFixedSize(400, 200)
 
         central = QWidget()
@@ -20,7 +21,7 @@ class OptionsWindow(QMainWindow):
         layout.setContentsMargins(20, 20, 20, 20)
         layout.setSpacing(12)
 
-        lbl = QLabel("Select Theme:")
+        lbl = QLabel(lit("select_theme", "options_win"))
         set_standard_stylesheet(lbl)
         layout.addWidget(lbl)
 
@@ -33,7 +34,7 @@ class OptionsWindow(QMainWindow):
             self.theme_selector.setCurrentIndex(index)
         layout.addWidget(self.theme_selector)
 
-        self.apply_button = QPushButton("Apply Theme")
+        self.apply_button = QPushButton(lit("apply_theme", "options_win"))
         set_standard_stylesheet(self.apply_button)
         self.apply_button.clicked.connect(self.apply_theme)
         layout.addWidget(self.apply_button)
@@ -49,17 +50,18 @@ class OptionsWindow(QMainWindow):
         from PySide6.QtGui import QPalette, QColor
         theme = get_theme()
         p = QPalette()
-        p.setColor(QPalette.ColorRole.Window,          QColor(theme["BG"]))
-        p.setColor(QPalette.ColorRole.WindowText,      QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.Base,            QColor(theme["INPUT_BG"]))
-        p.setColor(QPalette.ColorRole.AlternateBase,   QColor(theme["CANVAS_BG"]))
-        p.setColor(QPalette.ColorRole.Text,            QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.BrightText,      QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.Button,          QColor(theme["BUTTON_BG"]))
-        p.setColor(QPalette.ColorRole.ButtonText,      QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.Highlight,       QColor(theme["BUTTON_BG_HOVER"]))
-        p.setColor(QPalette.ColorRole.HighlightedText, QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.ToolTipBase,     QColor(theme["INPUT_BG"]))
-        p.setColor(QPalette.ColorRole.ToolTipText,     QColor(theme["TEXT_COLOR"]))
-        p.setColor(QPalette.ColorRole.PlaceholderText, QColor(theme["MUTED"]))
+        for group in (QPalette.ColorGroup.Active, QPalette.ColorGroup.Inactive, QPalette.ColorGroup.Disabled):
+            p.setColor(group, QPalette.ColorRole.Window,          QColor(theme["BG"]))
+            p.setColor(group, QPalette.ColorRole.WindowText,      QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.Base,            QColor(theme["INPUT_BG"]))
+            p.setColor(group, QPalette.ColorRole.AlternateBase,   QColor(theme["CANVAS_BG"]))
+            p.setColor(group, QPalette.ColorRole.Text,            QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.BrightText,      QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.Button,          QColor(theme["BUTTON_BG"]))
+            p.setColor(group, QPalette.ColorRole.ButtonText,      QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.Highlight,       QColor(theme["BUTTON_BG_HOVER"]))
+            p.setColor(group, QPalette.ColorRole.HighlightedText, QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.ToolTipBase,     QColor(theme["INPUT_BG"]))
+            p.setColor(group, QPalette.ColorRole.ToolTipText,     QColor(theme["TEXT_COLOR"]))
+            p.setColor(group, QPalette.ColorRole.PlaceholderText, QColor(theme["MUTED"]))
         QApplication.instance().setPalette(p)

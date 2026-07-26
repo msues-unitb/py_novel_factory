@@ -18,6 +18,8 @@ MAPS_FOLDER = None
 CHARACTER_EVOLUTION_FOLDER = None
 HEADSHOT_FOLDER = None
 
+TIMELINE_UI_CONFIG_FILE = None
+
 PROJECTS_FILE = "data/projects.json"
 SETTINGS_FILE = "data/settings.json"
 
@@ -85,12 +87,13 @@ def get_project_display_name(proj=None):
 
 
 def init(proj):
-    global EVENT_TIMELINE_FILE, TIMELINE_FILE, CHAPTER_DATA_FILE, GLOSSARY_FILE
+    global EVENT_TIMELINE_FILE, TIMELINE_FILE, TIMELINE_UI_CONFIG_FILE, CHAPTER_DATA_FILE, GLOSSARY_FILE
     global CHARACTER_FILE, ACT_DATA_FILE, SUBPLOT_FILE, PROGRESS_FILE, QUOTES_FILE
     global NOTES_FOLDER, MAPS_FOLDER, CHARACTER_EVOLUTION_FOLDER, HEADSHOT_FOLDER
 
     EVENT_TIMELINE_FILE = f"data/{proj}/event_timeline.json"
     TIMELINE_FILE = f"data/{proj}/timeline.json"
+    TIMELINE_UI_CONFIG_FILE = f"data/{proj}/timeline_ui_config.json"
     CHAPTER_DATA_FILE = f"data/{proj}/chapter_data.json"
     GLOSSARY_FILE = f"data/{proj}/glossary.json"
     CHARACTER_FILE = f"data/{proj}/character_data.json"
@@ -172,6 +175,22 @@ def load_event(name):
 def save_event_timeline(events):
     with open(EVENT_TIMELINE_FILE, "w", encoding="utf-8") as f:
         json.dump(events, f, indent=2)
+
+
+def load_timeline_ui_config():
+    try:
+        with open(TIMELINE_UI_CONFIG_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_timeline_ui_config(data):
+    try:
+        with open(TIMELINE_UI_CONFIG_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    except Exception:
+        pass
 
 
 def add_event(event_data):

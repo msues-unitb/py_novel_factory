@@ -8,12 +8,13 @@ from ui.map_editor_window import MapEditor
 from core.theme_manager import get_theme, connect_theme_changed
 from core.resource_handler import load_map_names, load_map, MAPS_FOLDER
 from core.styling import set_standard_stylesheet, style_window_base
+from core.localization import lit
 
 
 class MapSelectorWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Select a Map")
+        self.setWindowTitle(lit("title", "map_selector"))
         self.setMinimumSize(600, 400)
 
         self.central_widget = QWidget()
@@ -26,12 +27,12 @@ class MapSelectorWindow(QMainWindow):
         set_standard_stylesheet(self.map_list_widget)
         layout.addWidget(self.map_list_widget)
 
-        self.new_map_button = QPushButton("Create New Map")
+        self.new_map_button = QPushButton(lit("create_new", "map_selector"))
         set_standard_stylesheet(self.new_map_button)
         layout.addWidget(self.new_map_button)
         self.new_map_button.clicked.connect(self.create_new_map)
 
-        self.close_button = QPushButton("Back")
+        self.close_button = QPushButton(lit("back", "map_selector"))
         set_standard_stylesheet(self.close_button)
         layout.addWidget(self.close_button)
         self.close_button.clicked.connect(self.close)

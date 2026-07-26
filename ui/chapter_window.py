@@ -19,7 +19,7 @@ from core.resource_handler import (
     load_act, save_act, load_chapter_progress, save_chapter_progress,
     toggle_sentence_spell_checked, count_todos_for_chapter,
     load_chapter_quotes, save_quote, delete_quote,
-    load_character_names, resolve_bracket_references,
+    load_character_names, resolve_bracket_references, scan_text_for_entities,
 )
 from core.styling import set_standard_stylesheet, apply_input_border, style_window_base
 from core.localization import loc, lit
@@ -39,7 +39,7 @@ class NewNoteDialog(QDialog):
     def __init__(self, note_type, parent=None):
         super().__init__(parent)
         self.note_type = note_type
-        self.setWindowTitle(f"Create new {note_type.capitalize()}")
+        self.setWindowTitle(lit(f"create_new_{note_type}", loc_name))
         self.setModal(True)
         self.setMinimumWidth(320)
 
@@ -53,7 +53,7 @@ class NewNoteDialog(QDialog):
         layout.addWidget(self.name_input)
 
         buttons = QHBoxLayout()
-        self.ok_button = QPushButton("OK")
+        self.ok_button = QPushButton(lit("ok"))
         self.cancel_button = QPushButton(lit("cancel"))
         set_standard_stylesheet(self.ok_button)
         set_standard_stylesheet(self.cancel_button)
@@ -73,28 +73,28 @@ class QuoteDialog(QDialog):
 
     def __init__(self, quote_text, characters, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Attribute Quote to Character")
+        self.setWindowTitle(lit("attr_quote_dialog", "chapter"))
         self.setMinimumWidth(400)
         layout = QVBoxLayout(self)
         layout.setSpacing(10)
         layout.setContentsMargins(16, 16, 16, 16)
 
-        layout.addWidget(QLabel("Quote detected:"))
+        layout.addWidget(QLabel(lit("quote_detected", "chapter")))
         quote_lbl = QLabel(f'"{quote_text}"')
         quote_lbl.setWordWrap(True)
         quote_lbl.setStyleSheet("font-style: italic; padding: 8px;")
         layout.addWidget(quote_lbl)
 
-        layout.addWidget(QLabel("Spoken by:"))
+        layout.addWidget(QLabel(lit("spoken_by", "chapter")))
         self.char_combo = QComboBox()
-        self.char_combo.addItem("— Select character —")
+        self.char_combo.addItem(lit("select_character", "chapter"))
         self.char_combo.addItems(characters)
         set_standard_stylesheet(self.char_combo, "combobox")
         layout.addWidget(self.char_combo)
 
         btns = QHBoxLayout()
-        ok = QPushButton("Assign")
-        cancel = QPushButton("Cancel")
+        ok = QPushButton(lit("assign_btn", "chapter"))
+        cancel = QPushButton(lit("cancel"))
         set_standard_stylesheet(ok, "accent_button")
         set_standard_stylesheet(cancel)
         ok.clicked.connect(self.accept)
@@ -115,13 +115,13 @@ class BracketResolveDialog(QDialog):
 
     def __init__(self, phrase, candidates, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(f"Resolve [{phrase}]")
+        self.setWindowTitle(lit("resolve_dialog_title", loc_name).format(phrase=phrase))
         self.setMinimumWidth(360)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
         layout.setSpacing(8)
 
-        layout.addWidget(QLabel(f"No exact match for [{phrase}]. Did you mean:"))
+        layout.addWidget(QLabel(lit("resolve_no_match", loc_name).format(phrase=phrase)))
         self.list_widget = QListWidget()
         for type_, name in candidates:
             self.list_widget.addItem(f"{type_.capitalize()}: {name}")
@@ -129,8 +129,8 @@ class BracketResolveDialog(QDialog):
         layout.addWidget(self.list_widget)
 
         btns = QHBoxLayout()
-        ok = QPushButton("Use Selected")
-        skip = QPushButton("Skip")
+        ok = QPushButton(lit("resolve_use_selected", loc_name))
+        skip = QPushButton(lit("resolve_skip", loc_name))
         set_standard_stylesheet(ok)
         set_standard_stylesheet(skip)
         ok.clicked.connect(self.accept)
@@ -158,29 +158,29 @@ class ProgressWidget(QWidget):
         layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(6)
 
-        title = QLabel("PROGRESS")
+        title = QLabel(lit("progress", loc_name))
         set_standard_stylesheet(title, "section_label")
         layout.addWidget(title)
 
         # 1. Todos
         self.todo_bar = QProgressBar()
         self.todo_bar.setTextVisible(True)
-        self.todo_bar.setFormat("Todos: %p%")
+        self.todo_bar.setFormat(lit("progress_todos_fmt", loc_name))
         self.todo_bar.setFixedHeight(18)
-        layout.addWidget(QLabel("Tasks"))
+        layout.addWidget(QLabel(lit("progress_tasks", loc_name)))
         layout.addWidget(self.todo_bar)
 
         # 2. Spell check
         self.spell_bar = QProgressBar()
         self.spell_bar.setTextVisible(True)
-        self.spell_bar.setFormat("Spell checked: %p%")
+        self.spell_bar.setFormat(lit("progress_spell_fmt", loc_name))
         self.spell_bar.setFixedHeight(18)
-        layout.addWidget(QLabel("Spell Check"))
+        layout.addWidget(QLabel(lit("progress_spell", loc_name)))
         layout.addWidget(self.spell_bar)
 
         # 3. First draft
         draft_row = QHBoxLayout()
-        draft_row.addWidget(QLabel("First Draft:"))
+        draft_row.addWidget(QLabel(lit("progress_draft", loc_name)))
         self.draft_slider = QSlider(Qt.Horizontal)
         self.draft_slider.setRange(0, 100)
         self.draft_slider.setTickInterval(10)
@@ -193,7 +193,7 @@ class ProgressWidget(QWidget):
 
         # 4. Finalized
         final_row = QHBoxLayout()
-        final_row.addWidget(QLabel("Finalized:"))
+        final_row.addWidget(QLabel(lit("progress_final", loc_name)))
         self.final_slider = QSlider(Qt.Horizontal)
         self.final_slider.setRange(0, 100)
         self.final_slider.setTickInterval(10)
@@ -204,7 +204,7 @@ class ProgressWidget(QWidget):
         final_row.addWidget(self.final_label)
         layout.addLayout(final_row)
 
-        self.save_progress_btn = QPushButton("Save Progress")
+        self.save_progress_btn = QPushButton(lit("save_progress", loc_name))
         set_standard_stylesheet(self.save_progress_btn)
         self.save_progress_btn.clicked.connect(self.save_progress)
         layout.addWidget(self.save_progress_btn)
@@ -241,11 +241,12 @@ class ProgressWidget(QWidget):
         if total > 0:
             self.todo_bar.setMaximum(total)
             self.todo_bar.setValue(done)
-            self.todo_bar.setFormat(f"Todos: {done}/{total} ({int(done/total*100)}%)")
+            self.todo_bar.setFormat(lit("todos_fmt", loc_name).format(
+                done=done, total=total, pct=int(done/total*100)))
         else:
             self.todo_bar.setMaximum(1)
             self.todo_bar.setValue(0)
-            self.todo_bar.setFormat("Todos: none")
+            self.todo_bar.setFormat(lit("todos_none", loc_name))
 
         # Auto-compute spell check progress
         if all_sentences:
@@ -255,7 +256,7 @@ class ProgressWidget(QWidget):
             self.spell_bar.setMaximum(max(total_s, 1))
             self.spell_bar.setValue(done_s)
             pct = int(done_s / total_s * 100) if total_s else 0
-            self.spell_bar.setFormat(f"Spell checked: {pct}%")
+            self.spell_bar.setFormat(lit("spell_pct_fmt", loc_name).format(pct=pct))
         else:
             self.spell_bar.setMaximum(1)
             self.spell_bar.setValue(0)
@@ -311,6 +312,8 @@ class ChapterEditorWindow(QMainWindow):
         self._all_sentences = []
         self._text_font_size = 13
         self._spell_worker = None
+        self._search_cursors = []
+        self._search_idx = -1
 
         self.init_ui()
         self.apply_theme()
@@ -320,6 +323,9 @@ class ChapterEditorWindow(QMainWindow):
         if obj == self.chapter_text.viewport():
             if event.type() == QEvent.Type.MouseButtonRelease:
                 self.handle_text_click(event)
+                return True
+            if event.type() == QEvent.Type.MouseButtonDblClick:
+                self._handle_text_dblclick(event)
                 return True
             if event.type() == QEvent.Type.Wheel:
                 modifiers = event.modifiers()
@@ -358,13 +364,20 @@ class ChapterEditorWindow(QMainWindow):
         set_standard_stylesheet(left_widget, "side_panel")
         splitter.addWidget(left_widget)
 
-        # --- Middle: chapter text ---
+        # --- Middle: chapter text + search bar ---
+        mid_widget = QWidget()
+        mid_layout = QVBoxLayout(mid_widget)
+        mid_layout.setContentsMargins(0, 0, 0, 0)
+        mid_layout.setSpacing(0)
+        mid_layout.addWidget(self._build_search_bar())
+
         self.chapter_text = QTextEdit()
         self.chapter_text.setReadOnly(True)
         self.chapter_text.viewport().installEventFilter(self)
         set_standard_stylesheet(self.chapter_text, "text_edit")
         self.chapter_text.setFont(QFont("Georgia", 13))
-        splitter.addWidget(self.chapter_text)
+        mid_layout.addWidget(self.chapter_text)
+        splitter.addWidget(mid_widget)
 
         # --- Right: tools panel ---
         right_scroll = QScrollArea()
@@ -403,11 +416,11 @@ class ChapterEditorWindow(QMainWindow):
         nb_layout.setSpacing(4)
         self.note_buttons.setVisible(False)
 
-        self.add_note = QPushButton("Note")
-        self.add_todo = QPushButton("ToDo")
-        self.add_setup = QPushButton("Setup")
-        self.reinforce_setup = QPushButton("Reinforce")
-        self.resolve_setup = QPushButton("Resolve")
+        self.add_note = QPushButton(lit("note_btn", loc_name))
+        self.add_todo = QPushButton(lit("todo_btn", loc_name))
+        self.add_setup = QPushButton(lit("setup_btn", loc_name))
+        self.reinforce_setup = QPushButton(lit("reinforce_btn", loc_name))
+        self.resolve_setup = QPushButton(lit("resolve_btn", loc_name))
         self.assign_quote_btn = QPushButton(lit("assign_quote", loc_name))
         self.spell_check_btn = QPushButton(lit("spell_checked", loc_name))
 
@@ -432,7 +445,7 @@ class ChapterEditorWindow(QMainWindow):
         rn_layout = QVBoxLayout(self.related_notes_container)
         rn_layout.setContentsMargins(0, 0, 0, 0)
         rn_layout.setSpacing(4)
-        rn_lbl = QLabel("LINKED NOTES")
+        rn_lbl = QLabel(lit("linked_notes", loc_name))
         set_standard_stylesheet(rn_lbl, "section_label")
         rn_layout.addWidget(rn_lbl)
         self.related_notes_layout = QVBoxLayout()
@@ -446,32 +459,33 @@ class ChapterEditorWindow(QMainWindow):
         right_layout.addWidget(sep)
 
         # --- Chapter-level fields ---
-        summary_lbl = QLabel("CHAPTER SUMMARY")
+        summary_lbl = QLabel(lit("chapter_summary", loc_name))
         set_standard_stylesheet(summary_lbl, "section_label")
         right_layout.addWidget(summary_lbl)
+        right_layout.addWidget(self._build_summary_search_bar())
         self.chapter_summary = QTextEdit()
-        self.chapter_summary.setPlaceholderText("Chapter summary...")
+        self.chapter_summary.setPlaceholderText(lit("chapter_summary_placeholder", loc_name))
         self.chapter_summary.setFixedHeight(100)
         set_standard_stylesheet(self.chapter_summary, "text_edit")
         right_layout.addWidget(self.chapter_summary)
 
-        notes_lbl = QLabel("CHAPTER NOTES")
+        notes_lbl = QLabel(lit("chapter_notes", loc_name))
         set_standard_stylesheet(notes_lbl, "section_label")
         right_layout.addWidget(notes_lbl)
         self.chapter_notes = QTextEdit()
-        self.chapter_notes.setPlaceholderText("Chapter notes...")
+        self.chapter_notes.setPlaceholderText(lit("chapter_notes_placeholder", loc_name))
         self.chapter_notes.setFixedHeight(80)
         set_standard_stylesheet(self.chapter_notes, "text_edit")
         right_layout.addWidget(self.chapter_notes)
 
-        self.word_count_label = QLabel("Words: 0")
+        self.word_count_label = QLabel(lit("words_count", loc_name).format(n=0))
         set_standard_stylesheet(self.word_count_label)
         right_layout.addWidget(self.word_count_label)
 
         # --- Bracket reference resolver ---
         self.resolve_refs_btn = QPushButton(lit("resolve_refs", loc_name))
         set_standard_stylesheet(self.resolve_refs_btn)
-        self.resolve_refs_btn.setToolTip("Scan chapter notes for [Term] references and resolve them")
+        self.resolve_refs_btn.setToolTip(lit("resolve_refs_tip", loc_name))
         self.resolve_refs_btn.clicked.connect(self.resolve_bracket_references)
         right_layout.addWidget(self.resolve_refs_btn)
 
@@ -485,18 +499,16 @@ class ChapterEditorWindow(QMainWindow):
         set_standard_stylesheet(sep_sc)
         right_layout.addWidget(sep_sc)
 
-        sc_lbl = QLabel("AUTO SPELL CHECK")
+        sc_lbl = QLabel(lit("auto_spell_check", loc_name))
         set_standard_stylesheet(sc_lbl, "section_label")
         right_layout.addWidget(sc_lbl)
 
         sc_btn_row = QHBoxLayout()
-        self.auto_spell_btn = QPushButton("Check New Sentences")
+        self.auto_spell_btn = QPushButton(lit("spell_check", loc_name))
         set_standard_stylesheet(self.auto_spell_btn)
-        self.auto_spell_btn.setToolTip(
-            "Send unchecked sentences to LanguageTool API and cache results"
-        )
+        self.auto_spell_btn.setToolTip(lit("spell_tip", loc_name))
         self.auto_spell_btn.clicked.connect(self.run_auto_spell_check)
-        self.spell_abort_btn = QPushButton("Stop")
+        self.spell_abort_btn = QPushButton(lit("spell_stop", loc_name))
         set_standard_stylesheet(self.spell_abort_btn)
         self.spell_abort_btn.setEnabled(False)
         self.spell_abort_btn.clicked.connect(self.abort_spell_check)
@@ -508,23 +520,13 @@ class ChapterEditorWindow(QMainWindow):
         set_standard_stylesheet(self.spell_status_lbl)
         right_layout.addWidget(self.spell_status_lbl)
 
-        sc_errors_lbl = QLabel("ERRORS FOUND")
-        set_standard_stylesheet(sc_errors_lbl, "section_label")
-        right_layout.addWidget(sc_errors_lbl)
-
-        self.spell_errors_list = QListWidget()
-        self.spell_errors_list.setFixedHeight(120)
-        set_standard_stylesheet(self.spell_errors_list)
-        self.spell_errors_list.itemClicked.connect(self._on_spell_error_clicked)
-        right_layout.addWidget(self.spell_errors_list)
-
         sep2 = QFrame()
         sep2.setFrameShape(QFrame.HLine)
         set_standard_stylesheet(sep2)
         right_layout.addWidget(sep2)
 
         save_row = QHBoxLayout()
-        self.save_chapter_button = QPushButton("Save Chapter")
+        self.save_chapter_button = QPushButton(lit("save_chapter", loc_name))
         set_standard_stylesheet(self.save_chapter_button, "accent_button")
         self.save_chapter_button.clicked.connect(self.save_chapter)
         save_row.addWidget(self.save_chapter_button)
@@ -578,6 +580,7 @@ class ChapterEditorWindow(QMainWindow):
         self.current_act = act_name
         self.current_chapter = None
         self.current_sentence = None
+        self._all_sentences = []
         self.reset_sentence_pane()
 
         act_data = load_act(act_name)
@@ -585,12 +588,12 @@ class ChapterEditorWindow(QMainWindow):
 
         # Build act summary text for the middle panel
         lines = [f"ACT: {act_name}", "=" * 60, ""]
-        lines.append("Chapters in this act:")
+        lines.append(lit("chapters_in_act", loc_name))
         for i, ch in enumerate(act_chapters, 1):
             wc = word_count(ch.get("text", ""))
             lines.append(f"  {i}. {ch['title']}  [{wc} words]")
         self.chapter_text.setText("\n".join(lines))
-        self.word_count_label.setText(f"Chapters: {len(act_chapters)}")
+        self.word_count_label.setText(lit("chapters_count", loc_name).format(n=len(act_chapters)))
 
         # Load act summary and notes into the right panel
         self.chapter_summary.setText(act_data.get("summary", ""))
@@ -605,7 +608,7 @@ class ChapterEditorWindow(QMainWindow):
         except Exception:
             pass
         self.save_chapter_button.clicked.connect(self.save_act)
-        self.save_chapter_button.setText("Save Act")
+        self.save_chapter_button.setText(lit("save_act", loc_name))
 
     def save_act(self):
         if not self.current_act:
@@ -623,24 +626,24 @@ class ChapterEditorWindow(QMainWindow):
         self.current_chapter = chapter_title
         self.current_act = act_name
         self.current_sentence = None
+        self._clear_search()
 
         text = extract_full_text(CHAPTER_ODT_PATH, chapter_title)
         self.chapter_text.setText(text)
         self._all_sentences = self.split_into_sentences(text)
 
-        self.word_count_label.setText(f"Words: {word_count(text)}")
+        self.word_count_label.setText(lit("words_count", loc_name).format(n=word_count(text)))
         self.load_summary()
         self.load_chapter_notes()
         self.reset_sentence_pane()
         self._apply_highlighting()
         self.progress_widget.load_for_chapter(chapter_title, self._all_sentences)
-        self._populate_spell_errors_from_cache()
         from core.spell_checker import unchecked_sentences
         n_unchecked = len(unchecked_sentences(self._all_sentences))
         if n_unchecked:
-            self.spell_status_lbl.setText(f"{n_unchecked} sentence(s) not yet checked.")
+            self.spell_status_lbl.setText(lit("n_unchecked", loc_name).replace("{n}", str(n_unchecked)))
         else:
-            self.spell_status_lbl.setText("All sentences cached.")
+            self.spell_status_lbl.setText(lit("all_cached", loc_name))
 
         # Restore save button for chapter
         try:
@@ -648,17 +651,16 @@ class ChapterEditorWindow(QMainWindow):
         except Exception:
             pass
         self.save_chapter_button.clicked.connect(self.save_chapter)
-        self.save_chapter_button.setText("Save Chapter")
+        self.save_chapter_button.setText(lit("save_chapter", loc_name))
 
     def _apply_highlighting(self):
+        if not self.current_chapter:
+            return
         doc = self.chapter_text.document()
         full_text = self.chapter_text.toPlainText()
         timeline = load_timeline(chapter=self.current_chapter).get("direct", {})
         notes_map = self.get_notes_map()
         quotes_map = load_chapter_quotes(self.current_chapter)
-        progress_data = load_chapter_progress(self.current_chapter)
-        spell_checked = set(progress_data.get("spell_checked_sentences", []))
-
         cursor = QTextCursor(doc)
         for sentence in self._all_sentences:
             if not sentence.strip():
@@ -669,7 +671,7 @@ class ChapterEditorWindow(QMainWindow):
             cursor.setPosition(pos)
             cursor.setPosition(pos + len(sentence), QTextCursor.KeepAnchor)
 
-            key = f"{self.current_chapter}::{sentence}"
+            key = f"{self.current_chapter}::{sentence.strip()}"
             if key in notes_map:
                 nt = notes_map[key]
                 if nt == "todo":
@@ -680,8 +682,6 @@ class ChapterEditorWindow(QMainWindow):
                     highlight_sentence(cursor, "#f7f313")
             elif sentence.strip() in quotes_map:
                 highlight_sentence(cursor, "#e8ccff")  # Purple for attributed quotes
-            elif sentence.strip() in spell_checked:
-                highlight_sentence(cursor, "#d4edda")  # Light green for spell checked
             elif sentence in timeline:
                 highlight_sentence(cursor, "#ccffcc")
 
@@ -735,7 +735,7 @@ class ChapterEditorWindow(QMainWindow):
             return
         text = self.date_field.text()
         if not is_valid_date_string(text) and text != "":
-            QMessageBox.warning(self, "Invalid Date", "Must be [-]yyy-s-dd[.t]")
+            QMessageBox.warning(self, lit("invalid_date", "chapter"), lit("invalid_date_msg", "chapter"))
             return
         self.update_timeline()
         self._apply_highlighting()
@@ -775,19 +775,20 @@ class ChapterEditorWindow(QMainWindow):
 
     def run_auto_spell_check(self):
         if not self.current_chapter or not self._all_sentences:
-            QMessageBox.information(self, "No Chapter", "Open a chapter first.")
+            QMessageBox.information(self, lit("no_chapter", "chapter"), lit("no_chapter_msg", "chapter"))
             return
         from core.spell_checker import unchecked_sentences
         todo = unchecked_sentences(self._all_sentences)
         if not todo:
-            self.spell_status_lbl.setText("All sentences already checked (cached).")
-            self._populate_spell_errors_from_cache()
+            self.spell_status_lbl.setText(lit("all_cached", loc_name))
             return
 
         self.auto_spell_btn.setEnabled(False)
         self.spell_abort_btn.setEnabled(True)
-        self.spell_errors_list.clear()
-        self.spell_status_lbl.setText(f"Checking 0 / {len(todo)}…")
+        self.spell_status_lbl.setText(lit("checking_status", loc_name).format(done=0, total=len(todo)))
+
+        # Freeze chapter name now — self.current_chapter may change if user navigates away
+        self._spell_chapter = self.current_chapter
 
         self._spell_worker = SpellCheckWorker(self._all_sentences, self._lt_language(), self)
         self._spell_worker.progress.connect(self._on_spell_progress)
@@ -800,79 +801,57 @@ class ChapterEditorWindow(QMainWindow):
             self._spell_worker.abort()
 
     def _on_spell_progress(self, done, total, sentence):
-        self.spell_status_lbl.setText(f"Checking {done} / {total}…")
+        self.spell_status_lbl.setText(lit("checking_status", loc_name).format(done=done, total=total))
 
     def _on_spell_result(self, sentence, errors):
+        import hashlib, re as _re
+        # Filter out false positives from isolated-sentence checking
+        _FALSE_POS_RULES = {"UNPAIRED_BRACKETS", "DE_UNPAIRED_BRACKETS"}
+        errors = [e for e in errors if e.get("rule_id", "") not in _FALSE_POS_RULES]
         for err in errors:
-            short = err.get("short") or err.get("message", "")
-            reps = ", ".join(err.get("replacements", [])[:3])
-            text = f"{sentence[:40]}… — {short}"
-            if reps:
-                text += f"  [{reps}]"
-            item = QListWidgetItem(text)
-            item.setData(Qt.UserRole, {"sentence": sentence, "error": err})
-            item.setToolTip(err.get("message", ""))
-            self.spell_errors_list.addItem(item)
+            # Extract the actual problematic word from the sentence
+            offset = err.get("offset", 0)
+            length = err.get("length", 0)
+            word = sentence[offset:offset + length].strip() if length else ""
+            short = (err.get("short") or err.get("message", "")).strip()
+
+            # Human-readable display name: e.g. 'Rechtschreibung "solange"'
+            readable_name = f'{short} "{word}"' if word else short
+
+            # Filesystem-safe unique key (hash prevents collisions between same word/error in different sentences)
+            s_key = hashlib.sha256(sentence.encode()).hexdigest()[:8]
+            safe = _re.sub(r"[^\w\-]", "_", f"{short}_{word}")[:40]
+            file_key = f"{safe}_{s_key}"
+
+            if not note_exists(file_key):
+                reps = ", ".join(err.get("replacements", [])[:3])
+                desc = err.get("message", "")
+                if reps:
+                    desc += f"\nSuggestions: {reps}"
+                save_note(file_key, {
+                    "type": "todo",
+                    "name": readable_name,
+                    "chapter": self._spell_chapter,
+                    "sentence": sentence.strip(),
+                    "archived": False,
+                    "done": False,
+                    "description": desc,
+                })
 
     def _on_spell_finished(self, total_checked, total_errors):
         self.auto_spell_btn.setEnabled(True)
         self.spell_abort_btn.setEnabled(False)
         if total_checked == 0:
-            self.spell_status_lbl.setText("All sentences already cached.")
+            self.spell_status_lbl.setText(lit("all_cached", loc_name))
         else:
             self.spell_status_lbl.setText(
-                f"Done. {total_checked} new sentences checked, {total_errors} error(s) found."
+                lit("spell_done", loc_name)
+                .replace("{checked}", str(total_checked))
+                .replace("{errors}", str(total_errors))
             )
         self._spell_worker = None
-        # Refresh highlighting — sentences with no errors can be auto-marked
-        self._auto_mark_clean_sentences()
         self._apply_highlighting()
         self.progress_widget.load_for_chapter(self.current_chapter, self._all_sentences)
-
-    def _auto_mark_clean_sentences(self):
-        """Mark sentences with zero LanguageTool errors as spell-checked."""
-        from core.spell_checker import get_cached_result
-        for sentence in self._all_sentences:
-            entry = get_cached_result(sentence.strip())
-            if entry and entry.get("clean"):
-                # Only mark if not already toggled off manually
-                progress = load_chapter_progress(self.current_chapter)
-                if sentence.strip() not in progress.get("spell_checked_sentences", []):
-                    toggle_sentence_spell_checked(self.current_chapter, sentence.strip())
-
-    def _populate_spell_errors_from_cache(self):
-        """Fill the errors list from already-cached results for the current chapter."""
-        from core.spell_checker import get_cached_result
-        self.spell_errors_list.clear()
-        for sentence in self._all_sentences:
-            entry = get_cached_result(sentence.strip())
-            if entry and entry.get("errors"):
-                for err in entry["errors"]:
-                    short = err.get("short") or err.get("message", "")
-                    reps = ", ".join(err.get("replacements", [])[:3])
-                    text = f"{sentence.strip()[:40]}… — {short}"
-                    if reps:
-                        text += f"  [{reps}]"
-                    item = QListWidgetItem(text)
-                    item.setData(Qt.UserRole, {"sentence": sentence.strip(), "error": err})
-                    item.setToolTip(err.get("message", ""))
-                    self.spell_errors_list.addItem(item)
-
-    def _on_spell_error_clicked(self, item):
-        """Jump to the sentence in the text that has the error."""
-        data = item.data(Qt.UserRole)
-        if not data:
-            return
-        sentence = data["sentence"]
-        text = self.chapter_text.toPlainText()
-        pos = text.find(sentence)
-        if pos < 0:
-            return
-        cursor = self.chapter_text.textCursor()
-        cursor.setPosition(pos)
-        cursor.setPosition(pos + len(sentence), QTextCursor.KeepAnchor)
-        self.chapter_text.setTextCursor(cursor)
-        self.chapter_text.ensureCursorVisible()
 
     # -----------------------------------------------------------------------
     # Quote attribution
@@ -880,21 +859,20 @@ class ChapterEditorWindow(QMainWindow):
 
     def assign_quote(self):
         if not self.current_sentence or not self.current_chapter:
-            QMessageBox.warning(self, "No Sentence", "Select a sentence first.")
+            QMessageBox.warning(self, lit("no_sentence_title", "chapter"), lit("no_sentence", "chapter"))
             return
 
         # Look for quoted text in the sentence
         matches = re.findall(r'["""„]([^"""„]+)["""„]', self.current_sentence)
         if not matches:
-            QMessageBox.information(self, "No Quote Found",
-                                    "No quoted text (\"...\") detected in the selected sentence.")
+            QMessageBox.information(self, lit("no_quote_title", "chapter"), lit("no_quote", "chapter"))
             return
 
         # Use the first/longest match
         quote_text = max(matches, key=len)
         characters = load_character_names()
         if not characters:
-            QMessageBox.information(self, "No Characters", "No characters defined yet.")
+            QMessageBox.information(self, lit("no_chars", "chapter"), lit("no_chars_msg", "chapter"))
             return
 
         # Check if already attributed
@@ -918,20 +896,20 @@ class ChapterEditorWindow(QMainWindow):
     def resolve_bracket_references(self):
         if not self.current_chapter:
             return
-        # Scan chapter notes and summary for any known entity names
-        text_to_scan = (
-            self.chapter_notes.toPlainText() + "\n" + self.chapter_summary.toPlainText()
-        )
+        # Scan notes, summary, AND actual chapter text for known entity names
+        text_to_scan = "\n".join([
+            self.chapter_text.toPlainText(),
+            self.chapter_notes.toPlainText(),
+            self.chapter_summary.toPlainText(),
+        ])
         refs = resolve_bracket_references(text_to_scan)
         if not refs:
-            QMessageBox.information(self, "No Entities Found",
-                                    "No known characters, locations, events or glossary terms "
-                                    "were found in the chapter notes/summary.")
+            QMessageBox.information(self, lit("no_entities_title", "chapter"), lit("no_entities_msg", "chapter"))
             return
 
         lines = [f"{r['type'].capitalize()}: {r['phrase']}" for r in refs]
-        QMessageBox.information(self, "Entities in Notes",
-                                "Recognised entities:\n" + "\n".join(lines))
+        QMessageBox.information(self, lit("entities_title", "chapter"),
+                                lit("entities_prefix", "chapter") + "\n" + "\n".join(lines))
 
     # -----------------------------------------------------------------------
     # Notes
@@ -939,14 +917,14 @@ class ChapterEditorWindow(QMainWindow):
 
     def create_note(self, note_type):
         if not self.current_sentence or not self.current_sentence.strip():
-            QMessageBox.warning(self, "No Sentence", "Select a sentence first.")
+            QMessageBox.warning(self, lit("no_sentence_title", "chapter"), lit("no_sentence", "chapter"))
             return
 
         dialog = NewNoteDialog(note_type, self)
         if dialog.exec() == QDialog.Accepted:
             name = dialog.get_name()
             if not name:
-                QMessageBox.warning(self, "Invalid Name", "Name cannot be empty.")
+                QMessageBox.warning(self, lit("invalid_name", "chapter"), lit("invalid_name_msg", "chapter"))
                 return
 
             cnt = 2
@@ -987,7 +965,7 @@ class ChapterEditorWindow(QMainWindow):
 
     def create_setup_note(self):
         if not self.current_sentence or not self.current_sentence.strip():
-            QMessageBox.warning(self, "No Sentence", "Select a sentence first.")
+            QMessageBox.warning(self, lit("no_sentence_title", "chapter"), lit("no_sentence", "chapter"))
             return
 
         dialog = NewNoteDialog("setup", self)
@@ -1024,7 +1002,7 @@ class ChapterEditorWindow(QMainWindow):
 
     def open_setup_modifier(self, mode):
         if not self.current_sentence or not self.current_chapter:
-            QMessageBox.warning(self, "No Sentence", "Select a sentence first.")
+            QMessageBox.warning(self, lit("no_sentence_title", "chapter"), lit("no_sentence", "chapter"))
             return
 
         sentences = self._all_sentences
@@ -1057,11 +1035,12 @@ class ChapterEditorWindow(QMainWindow):
             candidates.append((file_name, data))
 
         if not candidates:
-            QMessageBox.information(self, "No Eligible Setups", f"No setup found that can be {mode}.")
+            QMessageBox.information(self, lit("no_setups", "chapter"),
+                                    lit("no_setups_fmt", "chapter").format(mode=mode))
             return
 
         dialog = QDialog(self)
-        dialog.setWindowTitle(f"Select Setup to {mode.title()}")
+        dialog.setWindowTitle(lit("select_setup", "chapter").format(mode=mode.title()))
         layout = QVBoxLayout(dialog)
         layout.setContentsMargins(16, 16, 16, 16)
 
@@ -1077,7 +1056,7 @@ class ChapterEditorWindow(QMainWindow):
         def accept():
             selected_items = list_widget.selectedItems()
             if not selected_items:
-                QMessageBox.warning(dialog, "None selected", "Select a setup.")
+                QMessageBox.warning(dialog, lit("none_selected", "chapter"), lit("none_selected_msg", "chapter"))
                 return
             dialog.done(list_widget.row(selected_items[0]) + 1)
 
@@ -1161,7 +1140,7 @@ class ChapterEditorWindow(QMainWindow):
     def open_note_in_manager(self, filename):
         data = load_note(filename)
         if not data:
-            QMessageBox.warning(self, "Missing Note", "Note file not found.")
+            QMessageBox.warning(self, lit("missing_note", "chapter"), lit("missing_note_msg", "chapter"))
             return
         from ui.notes_window import NotesManagerWindow
         self.selector = NotesManagerWindow()
@@ -1265,6 +1244,196 @@ class ChapterEditorWindow(QMainWindow):
 
         sentence = text[before:after].strip()
         return before, after, sentence
+
+    # -----------------------------------------------------------------------
+    # Search bar
+    # -----------------------------------------------------------------------
+
+    def _build_search_bar(self):
+        theme = get_theme()
+        bar = QWidget()
+        bar.setStyleSheet(f"background-color: {theme['INPUT_BG']}; border-bottom: 1px solid {theme['BORDER']};")
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(6, 4, 6, 4)
+        layout.setSpacing(4)
+
+        self.search_field = QLineEdit()
+        self.search_field.setPlaceholderText(lit("search_placeholder", loc_name))
+        set_standard_stylesheet(self.search_field, "line_edit")
+        self.search_field.textChanged.connect(self._on_search_text_changed)
+        self.search_field.returnPressed.connect(lambda: self._search_navigate(1))
+
+        self.search_prev_btn = QPushButton("<")
+        self.search_next_btn = QPushButton(">")
+        for btn in (self.search_prev_btn, self.search_next_btn):
+            btn.setFixedHeight(26)
+            set_standard_stylesheet(btn)
+        self.search_prev_btn.clicked.connect(lambda: self._search_navigate(-1))
+        self.search_next_btn.clicked.connect(lambda: self._search_navigate(1))
+
+        layout.addWidget(self.search_field)
+        layout.addWidget(self.search_prev_btn)
+        layout.addWidget(self.search_next_btn)
+        return bar
+
+    def _build_summary_search_bar(self):
+        bar = QWidget()
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+
+        self.summary_search_field = QLineEdit()
+        self.summary_search_field.setPlaceholderText(lit("search_summary_placeholder", loc_name))
+        set_standard_stylesheet(self.summary_search_field, "line_edit")
+        self.summary_search_field.setFixedHeight(24)
+
+        self.summary_search_next_btn = QPushButton(">")
+        self.summary_search_next_btn.setFixedWidth(28)
+        self.summary_search_next_btn.setFixedHeight(24)
+        set_standard_stylesheet(self.summary_search_next_btn)
+        self.summary_search_next_btn.clicked.connect(self._summary_search_next)
+        self.summary_search_field.returnPressed.connect(self._summary_search_next)
+
+        layout.addWidget(self.summary_search_field)
+        layout.addWidget(self.summary_search_next_btn)
+        return bar
+
+    def _clear_search(self):
+        self._search_cursors = []
+        self._search_idx = -1
+        if hasattr(self, "search_field"):
+            self.search_field.blockSignals(True)
+            self.search_field.clear()
+            self.search_field.blockSignals(False)
+        if hasattr(self, "chapter_text"):
+            self.chapter_text.setExtraSelections([])
+
+    def _on_search_text_changed(self, text):
+        self._search_cursors = []
+        self._search_idx = -1
+        self.chapter_text.setExtraSelections([])
+        if not text:
+            return
+        self._rebuild_search_highlights()
+
+    def _search_navigate(self, direction):
+        if not self._search_cursors:
+            return
+        n = len(self._search_cursors)
+        self._search_idx = (self._search_idx + direction) % n
+        self._rebuild_search_highlights()
+
+    def _rebuild_search_highlights(self):
+        text = self.search_field.text()
+        if not text:
+            return
+
+        normal_fmt = QTextCharFormat()
+        normal_fmt.setBackground(QColor("#ffcc00"))
+        normal_fmt.setForeground(QColor("#1a1a1a"))
+
+        active_fmt = QTextCharFormat()
+        active_fmt.setBackground(QColor("#ff7700"))
+        active_fmt.setForeground(QColor("#ffffff"))
+
+        doc = self.chapter_text.document()
+        cursor = QTextCursor(doc)
+        selections = []
+        cursors = []
+        while True:
+            cursor = doc.find(text, cursor)
+            if cursor.isNull():
+                break
+            sel = QTextEdit.ExtraSelection()
+            sel.cursor = QTextCursor(cursor)
+            sel.format = normal_fmt
+            selections.append(sel)
+            cursors.append(QTextCursor(cursor))
+
+        n = len(selections)
+        self._search_cursors = cursors
+
+        if n == 0:
+            self.chapter_text.setExtraSelections([])
+            return
+
+        if self._search_idx < 0:
+            self._search_idx = 0
+        self._search_idx = min(self._search_idx, n - 1)
+
+        # Highlight the active match differently
+        active_sel = QTextEdit.ExtraSelection()
+        active_sel.cursor = QTextCursor(cursors[self._search_idx])
+        active_sel.format = active_fmt
+        selections[self._search_idx] = active_sel
+
+        self.chapter_text.setExtraSelections(selections)
+        self.chapter_text.setTextCursor(cursors[self._search_idx])
+        self.chapter_text.ensureCursorVisible()
+
+    def _summary_search_next(self):
+        text = self.summary_search_field.text()
+        if not text:
+            return
+        found = self.chapter_summary.find(text)
+        if not found:
+            # Wrap around: move cursor to start and search again
+            c = self.chapter_summary.textCursor()
+            c.movePosition(QTextCursor.Start)
+            self.chapter_summary.setTextCursor(c)
+            self.chapter_summary.find(text)
+
+    # -----------------------------------------------------------------------
+    # Entity lookup (double-click)
+    # -----------------------------------------------------------------------
+
+    def _handle_text_dblclick(self, event):
+        cursor = self.chapter_text.cursorForPosition(event.position().toPoint())
+        cursor.select(QTextCursor.WordUnderCursor)
+        word = cursor.selectedText().strip()
+        if not word:
+            return
+        entities = scan_text_for_entities(word)
+        if not entities:
+            return
+        self._show_entity_popup(word, entities)
+
+    def _show_entity_popup(self, word, entities):
+        dlg = QDialog(self)
+        dlg.setWindowTitle(f'"{word}"')
+        dlg.setMinimumWidth(320)
+        layout = QVBoxLayout(dlg)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(6)
+
+        for ent in entities:
+            type_ = ent["type"].capitalize()
+            phrase = ent["phrase"]
+            data = ent.get("data", {})
+
+            if isinstance(data, dict):
+                desc = data.get("description", "") or lit("entity_not_found", loc_name)
+            else:
+                desc = str(data) if data else lit("entity_not_found", loc_name)
+
+            header = QLabel(f"<b>{phrase}</b>  <span style='color:#888;font-size:11px;'>{type_}</span>")
+            header.setWordWrap(True)
+            set_standard_stylesheet(header)
+            layout.addWidget(header)
+
+            if desc and desc != lit("entity_not_found", loc_name):
+                body = QLabel(desc[:300] + ("…" if len(desc) > 300 else ""))
+                body.setWordWrap(True)
+                set_standard_stylesheet(body)
+                layout.addWidget(body)
+
+        close_btn = QPushButton(lit("close"))
+        set_standard_stylesheet(close_btn)
+        close_btn.clicked.connect(dlg.accept)
+        layout.addWidget(close_btn)
+
+        set_standard_stylesheet(dlg, "canvas")
+        dlg.exec()
 
     # -----------------------------------------------------------------------
     # Theme

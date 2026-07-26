@@ -1,3 +1,5 @@
+from core.localization import lit
+
 # Helpers
 def pad(val, max, min=0):
     if val is None:
@@ -97,13 +99,33 @@ def add(_string, y=0, s=0, d=0, t=0):
 
 def readable(string):
     y, s, d, t = parse(string)
-    day_suffix = {1: "st", 2: "nd", 3: "rd"}
-    season = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
-    day_suffix = day_suffix.get(d, "th")
-    time = {1: "Morning", 2: "Midday", 3: "Afternoon", 4: "Evening", 5: "Night"}
-    time_string = f"{time.get(t)} of the " if t else ""
-    bef_aft = " before the Reoccurrence" if str(y)[0] == "-" else " after the Reoccurrence"
-    return f"{time_string}{d}{day_suffix} day of {season[s]} {str(y).replace('-', '')}{bef_aft}"
+
+    # Ordinal suffix — handle English 11th/12th/13th edge-case
+    if 11 <= d <= 13:
+        suffix_key = "suffix_other"
+    elif d % 10 == 1:
+        suffix_key = "suffix_1"
+    elif d % 10 == 2:
+        suffix_key = "suffix_2"
+    elif d % 10 == 3:
+        suffix_key = "suffix_3"
+    else:
+        suffix_key = "suffix_other"
+
+    suffix     = lit(suffix_key, "date_format")
+    season_str = lit(f"season_{s}", "date_format")
+    year_str   = str(y).replace("-", "")   # strip sign for display
+
+    if t:
+        time_str = lit(f"time_{t}", "date_format")
+        return lit("fmt_with_time", "date_format").format(
+            time=time_str, d=d, suffix=suffix, season=season_str, y=year_str
+        )
+    else:
+        return lit("fmt_no_time", "date_format").format(
+            d=d, suffix=suffix, season=season_str, y=year_str
+        )
+
 
 
 # Handler

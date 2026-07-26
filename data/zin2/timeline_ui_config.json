@@ -1,0 +1,26 @@
+{
+  "num_lines": 4,
+  "short_dates": false,
+  "line_ranges": [
+    [
+      "Zeit des Miasmas (0 - 27)",
+      "000-1-01",
+      "027-1-01"
+    ],
+    [
+      "Zeit des Vergessens (27 - 55)",
+      "027-1-01",
+      "055-1-01"
+    ],
+    [
+      "Zweite Rebellion im Osten (55 - 60)",
+      "055-1-01",
+      "060-1-01"
+    ],
+    [
+      "Zeit des Buchs (60 - 62)",
+      "060-1-01",
+      "062-1-01"
+    ]
+  ]
+}

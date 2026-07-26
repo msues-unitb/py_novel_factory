@@ -11,6 +11,7 @@ from core.theme_manager import get_theme, connect_theme_changed
 from core.date_format import DateObj
 from core.resource_handler import save_map
 from core.styling import set_standard_stylesheet
+from core.localization import lit
 from ui.widgets.travel_helper import *
 
 class MapCanvas(QWidget):
@@ -423,7 +424,8 @@ class MapEditor(QMainWindow):
         self.map_data = map_data or {}
         self.editing_existing = editing_existing
 
-        self.setWindowTitle(f"Map Editor - {map_data.get('name') or 'New Map'}")
+        _map_name = map_data.get('name') or lit("title_new", "map_editor")
+        self.setWindowTitle(f"Map Editor - {_map_name}")
         self.setFixedSize(SCREEN_WIDTH, SCREEN_HEIGHT)
 
         self.main_widget = QWidget()
@@ -442,7 +444,7 @@ class MapEditor(QMainWindow):
         self.main_layout.addWidget(self.side_panel, stretch=1)
 
         # Date filter selector for showing polygons
-        self.side_layout.addWidget(QLabel("Spectate Date:"))
+        self.side_layout.addWidget(QLabel(lit("spectate_date", "map_editor")))
         self.date_filter_edit = QLineEdit()
         self.date_filter_edit.setPlaceholderText("yyy-s-d")
         self.date_filter_edit.setText("000-1-01")
@@ -455,7 +457,7 @@ class MapEditor(QMainWindow):
         self.side_layout.addWidget(self.divider_0)
 
         # Location
-        self.select_location_label = QLabel("Select Location:")
+        self.select_location_label = QLabel(lit("select_location", "map_editor"))
         self.side_layout.addWidget(self.select_location_label)
         self.location_selector = QComboBox()
         self.location_selector.currentIndexChanged.connect(self.on_location_selected)
@@ -466,43 +468,43 @@ class MapEditor(QMainWindow):
         self.location_group.setLayout(location_layout)
         self.side_layout.addWidget(self.location_group)
 
-        self.name_label = QLabel("Name:")
+        self.name_label = QLabel(lit("name", "map_editor"))
         location_layout.addWidget(self.name_label)
         self.name_edit = QLineEdit()
         location_layout.addWidget(self.name_edit)
 
-        self.start_date_label = QLabel("Start Date:")
+        self.start_date_label = QLabel(lit("start_date", "map_editor"))
         location_layout.addWidget(self.start_date_label)
         self.start_date_edit = QLineEdit()
         location_layout.addWidget(self.start_date_edit)
 
-        self.end_date_label = QLabel("End Date:")
+        self.end_date_label = QLabel(lit("end_date", "map_editor"))
         location_layout.addWidget(self.end_date_label)
         self.end_date_edit = QLineEdit()
         location_layout.addWidget(self.end_date_edit)
 
-        self.color_label = QLabel("Location Color:")
+        self.color_label = QLabel(lit("location_color", "map_editor"))
         location_layout.addWidget(self.color_label)
         self.color_button = QPushButton()
         self.color_button.setFixedHeight(30)
         self.color_button.clicked.connect(self.choose_color)
         location_layout.addWidget(self.color_button)
 
-        self.parent_label = QLabel("Parent Location:")
+        self.parent_label = QLabel(lit("parent_location", "map_editor"))
         location_layout.addWidget(self.parent_label)
         self.parent_location_combo = QComboBox()
         location_layout.addWidget(self.parent_location_combo)
         self.update_parent_locations()
 
-        self.update_button = QPushButton("Update Location")
+        self.update_button = QPushButton(lit("update_location", "map_editor"))
         self.update_button.clicked.connect(self.update_location)
         location_layout.addWidget(self.update_button)
 
-        self.delete_button = QPushButton("Delete Location")
+        self.delete_button = QPushButton(lit("delete_location", "map_editor"))
         self.delete_button.clicked.connect(self.delete_location)
         location_layout.addWidget(self.delete_button)
 
-        self.edit_mode_checkbox = QCheckBox("Polygon Edit Mode")
+        self.edit_mode_checkbox = QCheckBox(lit("polygon_edit", "map_editor"))
         self.edit_mode_checkbox.stateChanged.connect(self.toggle_edit_mode)
         location_layout.addWidget(self.edit_mode_checkbox)
 
@@ -513,7 +515,7 @@ class MapEditor(QMainWindow):
 
         # Snap  
         snap_distance_layout = QHBoxLayout()
-        self.snap_distance_label = QLabel("Snap Distance:")
+        self.snap_distance_label = QLabel(lit("snap_distance", "map_editor"))
         self.snap_distance_spinbox = QSpinBox()
         self.snap_distance_spinbox.setMinimum(5)
         self.snap_distance_spinbox.setMaximum(50)
@@ -525,20 +527,20 @@ class MapEditor(QMainWindow):
         snap_distance_layout.addWidget(self.snap_distance_spinbox)
         self.side_layout.addLayout(snap_distance_layout)
 
-        self.snap_button = QPushButton("Snap Location Vertices")
+        self.snap_button = QPushButton(lit("snap_vertices", "map_editor"))
         self.snap_button.clicked.connect(self.snap_self_vertices)
         location_layout.addWidget(self.snap_button)
 
-        self.snap_all_button = QPushButton("Snap All Vertices")
+        self.snap_all_button = QPushButton(lit("snap_all", "map_editor"))
         self.snap_all_button.clicked.connect(self.snap_all_vertices)
         self.side_layout.addWidget(self.snap_all_button)
 
-        self.snap_to_border_checkbox = QCheckBox("Snap to Borders")
+        self.snap_to_border_checkbox = QCheckBox(lit("snap_to_borders", "map_editor"))
         self.snap_to_border_checkbox.setChecked(False)
         self.side_layout.addWidget(self.snap_to_border_checkbox)
 
         border_snap_layout = QHBoxLayout()
-        self.border_snap_label = QLabel("Border Snap Distance:")
+        self.border_snap_label = QLabel(lit("border_snap_distance", "map_editor"))
         self.border_snap_spinbox = QSpinBox()
         self.border_snap_spinbox.setMinimum(5)
         self.border_snap_spinbox.setMaximum(200)
@@ -548,12 +550,12 @@ class MapEditor(QMainWindow):
         border_snap_layout.addWidget(self.border_snap_spinbox)
         self.side_layout.addLayout(border_snap_layout)
 
-        self.snap_order_label = QLabel("Snap Order:")
+        self.snap_order_label = QLabel(lit("snap_order", "map_editor"))
         self.side_layout.addWidget(self.snap_order_label)
         self.snap_order_selector = QComboBox()
         self.snap_order_selector.currentIndexChanged.connect(self.on_snap_order_selected)
-        self.snap_order_selector.addItem("Ascending")
-        self.snap_order_selector.addItem("Descending")
+        self.snap_order_selector.addItem(lit("ascending", "map_editor"))
+        self.snap_order_selector.addItem(lit("descending", "map_editor"))
         self.side_layout.addWidget(self.snap_order_selector)
 
         self.divider_2 = QFrame()
@@ -562,7 +564,7 @@ class MapEditor(QMainWindow):
         self.side_layout.addWidget(self.divider_2)
         
         # Background Color
-        self.bg_color_label = QLabel("Background Color:")
+        self.bg_color_label = QLabel(lit("bg_color", "map_editor"))
         self.side_layout.addWidget(self.bg_color_label)
         self.bg_color_button = QPushButton()
         self.bg_color_button.setFixedHeight(30)
@@ -570,13 +572,13 @@ class MapEditor(QMainWindow):
         self.side_layout.addWidget(self.bg_color_button)
 
         # Grid options
-        self.show_grid_checkbox = QCheckBox("Show Grid")
+        self.show_grid_checkbox = QCheckBox(lit("show_grid", "map_editor"))
         self.show_grid_checkbox.stateChanged.connect(self.toggle_grid)
         self.side_layout.addWidget(self.show_grid_checkbox)
         self.show_grid_checkbox.setObjectName("show_grid_checkbox")
 
         grid_size_layout = QHBoxLayout()
-        self.grid_size_label = QLabel("Grid Size:")
+        self.grid_size_label = QLabel(lit("grid_size", "map_editor"))
         self.grid_size_spinbox = QSpinBox()
         self.grid_size_spinbox.setMinimum(1)
         self.grid_size_spinbox.setMaximum(10000)
@@ -589,13 +591,13 @@ class MapEditor(QMainWindow):
 
         # Unit + Map Size
         map_size_layout = QHBoxLayout()
-        self.map_size_label = QLabel("Map Size:")
+        self.map_size_label = QLabel(lit("map_size", "map_editor"))
         self.map_size_spinbox = QSpinBox()
         self.map_size_spinbox.setRange(1, 10000)
         self.map_size_spinbox.setValue(1000)
         self.map_size_spinbox.valueChanged.connect(self.update_map_size)
         self.unit_selector = QComboBox()
-        self.unit_selector.addItems(["Meters", "Kilometers"])
+        self.unit_selector.addItems([lit("meters", "map_editor"), lit("kilometers", "map_editor")])
         self.unit_selector.currentIndexChanged.connect(self.update_unit)
         map_size_layout.addWidget(self.map_size_label)
         map_size_layout.addWidget(self.map_size_spinbox)
@@ -603,7 +605,7 @@ class MapEditor(QMainWindow):
         self.side_layout.addLayout(map_size_layout)
 
         # Show mouse coordinates checkbox
-        self.show_coords_checkbox = QCheckBox("Show Mouse Coordinates")
+        self.show_coords_checkbox = QCheckBox(lit("show_coords", "map_editor"))
         self.show_coords_checkbox.setChecked(False)
         self.show_coords_checkbox.stateChanged.connect(self.toggle_mouse_coords)
         self.side_layout.addWidget(self.show_coords_checkbox)
@@ -625,7 +627,7 @@ class MapEditor(QMainWindow):
         self.side_layout.addWidget(self.divider_4)
 
         # Close button
-        self.close_button = QPushButton("Close")
+        self.close_button = QPushButton(lit("close"))
         self.close_button.clicked.connect(self.close)
         self.side_layout.addWidget(self.close_button)
 
@@ -781,7 +783,7 @@ class MapEditor(QMainWindow):
     def update_location(self):
         index = self.location_selector.currentIndex() - 1
         if index < 0 or index >= len(self.canvas.polygons):
-            self.call_themed_warning("No location selected to update.")
+            self.call_themed_warning(lit("no_location_update", "map_editor"))
             return
 
         poly = self.canvas.polygons[index]
@@ -811,12 +813,12 @@ class MapEditor(QMainWindow):
     def delete_location(self):
         index = self.location_selector.currentIndex() - 1
         if index < 0 or index >= len(self.canvas.polygons):
-            self.call_themed_warning("No location selected to delete.")
+            self.call_themed_warning(lit("no_location_delete", "map_editor"))
             return
 
         confirm = self.call_themed_question(
-            "Delete Location",
-            "Are you sure you want to delete this location?"
+            lit("delete_location", "map_editor"),
+            lit("delete_location_confirm", "map_editor")
         )
         if confirm == QMessageBox.Yes:
             del self.canvas.polygons[index]
@@ -830,7 +832,7 @@ class MapEditor(QMainWindow):
     def save_map_to_file(self):
         map_name = self.map_data.get("name")
         if not map_name:
-            self.call_themed_warning("Map name not specified.")
+            self.call_themed_warning(lit("map_name_missing", "map_editor"))
             return
 
         data = {

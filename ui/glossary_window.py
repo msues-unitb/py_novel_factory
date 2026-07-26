@@ -186,7 +186,7 @@ class GlossaryWindow(QMainWindow):
         layout.addWidget(header)
 
         self.title_input = QLineEdit()
-        self.title_input.setPlaceholderText("Term name")
+        self.title_input.setPlaceholderText(lit("term_placeholder", "glossary"))
         apply_input_border(self.title_input)
         layout.addWidget(self.title_input)
 
@@ -194,7 +194,7 @@ class GlossaryWindow(QMainWindow):
         set_standard_stylesheet(desc_lbl, "section_label")
         layout.addWidget(desc_lbl)
         self.description_edit = QTextEdit()
-        self.description_edit.setPlaceholderText("Description of this term...")
+        self.description_edit.setPlaceholderText(lit("description_placeholder", "glossary"))
         apply_input_border(self.description_edit)
         layout.addWidget(self.description_edit, 2)
 
@@ -213,11 +213,11 @@ class GlossaryWindow(QMainWindow):
         # Add tag row
         add_tag_row = QHBoxLayout()
         self.new_tag_input = QLineEdit()
-        self.new_tag_input.setPlaceholderText("New tag...")
+        self.new_tag_input.setPlaceholderText(lit("new_tag_placeholder", "glossary"))
         self.new_tag_input.setFixedWidth(140)
         apply_input_border(self.new_tag_input)
         self.new_tag_input.returnPressed.connect(self.add_tag_from_input)
-        add_tag_btn = QPushButton("Add Tag")
+        add_tag_btn = QPushButton(lit("add_tag", "glossary"))
         set_standard_stylesheet(add_tag_btn)
         add_tag_btn.clicked.connect(self.add_tag_from_input)
         add_tag_row.addWidget(self.new_tag_input)
@@ -388,14 +388,14 @@ class GlossaryWindow(QMainWindow):
         base_term = self.alias_map.get(term_or_alias, term_or_alias)
         entry = self.glossary.get(base_term)
         if not entry:
-            # Could be a character/location/event — show read-only info
+            # Character/location/event — read-only, but still allow Find Mentions
             self.set_entry_buttons_enabled(False)
             self.title_input.setText(term_or_alias)
             self.description_edit.clear()
             self._rebuild_chips([])
             self.alias_list_widget.clear()
             self.mentions_list.clear()
-            self.current_term = None
+            self.current_term = term_or_alias  # keep so find_mentions works
             return
 
         self.current_term = base_term
@@ -421,11 +421,11 @@ class GlossaryWindow(QMainWindow):
 
         new_term = self.title_input.text().strip()
         if not new_term:
-            QMessageBox.warning(self, "Error", "Term name cannot be empty.")
+            QMessageBox.warning(self, lit("save_entry", "glossary"), lit("term_placeholder", "glossary") + " cannot be empty.")
             return
 
         if new_term != self.current_term and new_term in self.glossary:
-            QMessageBox.warning(self, "Error", f"'{new_term}' already exists.")
+            QMessageBox.warning(self, lit("save_entry", "glossary"), f"'{new_term}' already exists.")
             return
 
         if new_term != self.current_term:
@@ -450,7 +450,7 @@ class GlossaryWindow(QMainWindow):
     def delete_entry(self):
         if not self.current_term:
             return
-        reply = QMessageBox.question(self, "Delete Entry",
+        reply = QMessageBox.question(self, lit("delete_entry", "glossary"),
                                      f"Delete '{self.current_term}'?",
                                      QMessageBox.Yes | QMessageBox.No)
         if reply == QMessageBox.Yes:
@@ -466,12 +466,12 @@ class GlossaryWindow(QMainWindow):
             self.populate_list()
 
     def add_new_entry(self):
-        term, ok = QInputDialog.getText(self, "New Glossary Entry", "Term:")
+        term, ok = QInputDialog.getText(self, lit("new_entry_dialog", "glossary"), lit("term_label", "glossary"))
         if not ok or not term:
             return
         term = term.strip()
         if term in self.glossary:
-            QMessageBox.warning(self, "Exists", f"'{term}' already exists.")
+            QMessageBox.warning(self, lit("new_entry_dialog", "glossary"), f"'{term}' already exists.")
             return
         self.glossary[term] = {"description": "", "aliases": [], "tags": []}
         self.alias_map = self.build_alias_map()
@@ -488,12 +488,12 @@ class GlossaryWindow(QMainWindow):
     def add_alias(self):
         if not self.current_term:
             return
-        alias, ok = QInputDialog.getText(self, "Add Alias", "Alias / Related Term:")
+        alias, ok = QInputDialog.getText(self, lit("add_alias_dialog", "glossary"), lit("alias_label", "glossary"))
         if not ok or not alias:
             return
         alias = alias.strip()
         if alias in self.glossary or alias in self.alias_map:
-            QMessageBox.warning(self, "Exists", f"'{alias}' already exists.")
+            QMessageBox.warning(self, lit("add_alias_dialog", "glossary"), f"'{alias}' already exists.")
             return
         self.glossary[self.current_term].setdefault("aliases", []).append(alias)
         self.alias_map[alias] = self.current_term
@@ -523,13 +523,24 @@ class GlossaryWindow(QMainWindow):
         self.find_mentions_btn.setText(lit("searching", "glossary"))
         self.find_mentions_btn.setEnabled(False)
 
-        # Collect all search terms (term + aliases)
+        # Refresh ODT path in case it was set after this window was opened
+        from core.resource_handler import get_odt_path, load_character
+        from core.config import BASE_PROJ
+        odt_path = get_odt_path(BASE_PROJ)
+
+        # Collect all search terms (term + aliases + character full_name if applicable)
         entry = self.glossary.get(self.current_term, {})
         search_terms = [self.current_term] + entry.get("aliases", [])
+        # If this is a character name, also search by full_name
+        char = load_character(self.current_term)
+        if char:
+            full = char.get("full_name", "")
+            if full and full != self.current_term and full not in search_terms:
+                search_terms.append(full)
 
         all_mentions = []
         for term in search_terms:
-            mentions = find_glossary_mentions(term, self.odt_path)
+            mentions = find_glossary_mentions(term, odt_path)
             for m in mentions:
                 key = (m["chapter"], m["sentence"])
                 if key not in {(x["chapter"], x["sentence"]) for x in all_mentions}:
@@ -548,6 +559,7 @@ class GlossaryWindow(QMainWindow):
                 item = QListWidgetItem(f"{chapter}:\n  {display}")
                 item.setData(Qt.UserRole, m)
                 item.setToolTip(sentence)
+                item.setForeground(QColor(get_theme()['TEXT_COLOR']))
                 self.mentions_list.addItem(item)
 
         self.find_mentions_btn.setText(lit("find_mentions", "glossary"))

@@ -4,21 +4,9 @@ from PySide6.QtWidgets import (
     QWidget, QScrollArea, QGroupBox,
 )
 from PySide6.QtGui import QColor, QFont, QPalette
+from PySide6.QtCore import Qt
 
 from core.theme_manager import get_theme
-
-
-def _apply_list_palette(widget, theme):
-    """Force palette colours on list/tree widgets so Qt's native style can't override them."""
-    p = widget.palette()
-    p.setColor(QPalette.ColorRole.Text, QColor(theme['TEXT_COLOR']))
-    p.setColor(QPalette.ColorRole.Base, QColor(theme['INPUT_BG']))
-    p.setColor(QPalette.ColorRole.AlternateBase, QColor(theme['CANVAS_BG']))
-    p.setColor(QPalette.ColorRole.Highlight, QColor(theme['BUTTON_BG_HOVER']))
-    p.setColor(QPalette.ColorRole.HighlightedText, QColor(theme['TEXT_COLOR']))
-    p.setColor(QPalette.ColorRole.Window, QColor(theme['INPUT_BG']))
-    p.setColor(QPalette.ColorRole.WindowText, QColor(theme['TEXT_COLOR']))
-    widget.setPalette(p)
 
 # ---------------------------------------------------------------------------
 # Shared helpers
@@ -94,6 +82,20 @@ def _checkbox_style(theme):
 
 
 # ---------------------------------------------------------------------------
+# Panel background helper — sets background WITHOUT cascading to children
+# ---------------------------------------------------------------------------
+
+def _set_panel_bg(widget, bg_color):
+    """Set a panel's background color via palette so it never cascades into
+    child list/tree widgets the way QWidget { background-color } stylesheets do."""
+    p = widget.palette()
+    for grp in (QPalette.ColorGroup.Active, QPalette.ColorGroup.Inactive, QPalette.ColorGroup.Disabled):
+        p.setColor(grp, QPalette.ColorRole.Window, QColor(bg_color))
+    widget.setPalette(p)
+    widget.setAutoFillBackground(True)
+
+
+# ---------------------------------------------------------------------------
 # Main entry point
 # ---------------------------------------------------------------------------
 
@@ -106,17 +108,12 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
     if style_name:
         match style_name:
             case "base_window":
-                item.setStyleSheet(
-                    f"QWidget {{ background-color: {theme['BG']}; color: {theme['TEXT_COLOR']}; }}"
-                )
+                _set_panel_bg(item, theme['BG'])
                 return
 
             case "filter_panel":
+                _set_panel_bg(item, theme['INPUT_BG'])
                 item.setStyleSheet(f"""
-                    QWidget {{
-                        background-color: {theme['INPUT_BG']};
-                        color: {theme['TEXT_COLOR']};
-                    }}
                     QLabel {{
                         color: {theme['TEXT_COLOR']};
                         font-weight: 600;
@@ -173,17 +170,12 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
                 return
 
             case "canvas":
-                item.setStyleSheet(
-                    f"QWidget {{ background-color: {theme['CANVAS_BG']}; color: {theme['TEXT_COLOR']}; }}"
-                )
+                _set_panel_bg(item, theme['CANVAS_BG'])
                 return
 
             case "detail_group":
+                _set_panel_bg(item, theme['INPUT_BG'])
                 item.setStyleSheet(f"""
-                    QWidget {{
-                        background-color: {theme['INPUT_BG']};
-                        color: {theme['TEXT_COLOR']};
-                    }}
                     QLabel {{
                         color: {theme['MUTED']};
                         font-size: 11px;
@@ -195,12 +187,7 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
                 return
 
             case "side_panel":
-                item.setStyleSheet(f"""
-                    QWidget {{
-                        background-color: {theme['BG']};
-                        color: {theme['TEXT_COLOR']};
-                    }}
-                """)
+                _set_panel_bg(item, theme['BG'])
                 return
 
             case "map_editor":
@@ -283,6 +270,8 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
 
     # --- Widget-type based styling ---
     if isinstance(item, QTreeWidget):
+        # Tree uses stylesheet only — no custom delegate so the expand/collapse
+        # indicators and indentation remain intact.
         item.setStyleSheet(f"""
             QTreeWidget {{
                 background-color: {theme['INPUT_BG']};
@@ -293,6 +282,7 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
                 outline: 0;
             }}
             QTreeWidget::item {{
+                background-color: {theme['INPUT_BG']};
                 color: {theme['TEXT_COLOR']};
                 padding: 3px 6px;
             }}
@@ -305,7 +295,6 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
                 color: {theme['TEXT_COLOR']};
             }}
         """)
-        _apply_list_palette(item, theme)
     elif isinstance(item, QTextEdit):
         set_standard_stylesheet(item, "text_edit")
     elif isinstance(item, QLineEdit):
@@ -318,7 +307,6 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
         item.setStyleSheet(f"""
             QListWidget {{
                 background-color: {theme['INPUT_BG']};
-                color: {theme['TEXT_COLOR']};
                 border: 1px solid {theme['BORDER']};
                 border-radius: 4px;
                 font-size: 13px;
@@ -326,6 +314,7 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
             }}
             QListWidget::item {{
                 color: {theme['TEXT_COLOR']};
+                background-color: {theme['INPUT_BG']};
                 padding: 4px 8px;
             }}
             QListWidget::item:selected {{
@@ -337,7 +326,12 @@ def set_standard_stylesheet(item, style_name=None, padding=None, color=None):
                 color: {theme['TEXT_COLOR']};
             }}
         """)
-        _apply_list_palette(item, theme)
+        # Directly set foreground on all existing items — bypasses all cascade issues
+        fg = QColor(theme['TEXT_COLOR'])
+        for i in range(item.count()):
+            list_item = item.item(i)
+            if list_item:
+                list_item.setForeground(fg)
     elif isinstance(item, QCheckBox):
         item.setStyleSheet(_checkbox_style(theme))
     elif isinstance(item, QSpinBox):
@@ -404,9 +398,4 @@ def apply_input_border(widget):
 def style_window_base(window):
     """Apply base window background styling."""
     theme = get_theme()
-    window.setAutoFillBackground(True)
-    from PySide6.QtGui import QPalette
-    p = window.palette()
-    p.setColor(window.backgroundRole(), QColor(theme["BG"]))
-    window.setPalette(p)
-    window.setStyleSheet(f"QMainWindow, QWidget {{ background-color: {theme['BG']}; color: {theme['TEXT_COLOR']}; }}")
+    _set_panel_bg(window, theme["BG"])
